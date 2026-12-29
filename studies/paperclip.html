@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paperclip — Portfolio</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .article-hero { padding: 72px 0 56px; max-width: 760px; animation: fadeUp 0.5s ease both; }
+    .article-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .article-eyebrow a { color: var(--muted); transition: color 0.15s; }
+    .article-eyebrow a:hover { color: var(--fg); }
+    .article-eyebrow span { opacity: 0.4; }
+    .article-title { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 20px; }
+    .article-subtitle { font-size: 16px; color: var(--muted); line-height: 1.65; max-width: 560px; margin-bottom: 28px; }
+    .article-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; border: 1px solid var(--border); padding: 9px 18px; border-radius: 8px; transition: background 0.15s, border-color 0.15s; }
+    .article-cta:hover { background: var(--hover-bg); border-color: #ccc; }
+    .article-cta::after { content: '↗'; font-size: 12px; opacity: 0.5; }
+    .article-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 56px; animation: fadeUp 0.5s 0.1s ease both; }
+    .meta-item { display: flex; flex-direction: column; gap: 2px; }
+    .meta-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .meta-val { font-size: 14px; color: var(--fg); }
+    .article { max-width: 680px; padding-bottom: 100px; animation: fadeUp 0.5s 0.15s ease both; }
+    .article p { font-size: 16px; line-height: 1.75; color: #2a2a2a; margin-bottom: 24px; }
+    .article h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.025em; margin: 48px 0 16px; color: var(--fg); }
+    .article-img { width: 100%; max-width: var(--max-w); margin: 40px 0; border-radius: 12px; overflow: hidden; }
+    .img-placeholder { width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(0,0,0,.25); }
+    @media (max-width: 768px) { .article-title { font-size: clamp(1.5rem, 7vw, 2rem); } .article-meta { gap: 16px; } .article-img { margin: 28px 0; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">A—P</a>
+      <ul class="nav-links">
+        <li><a href="#" class="resume-link">Resume</a></li>
+        <li><a href="../about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <div class="article-hero">
+      <p class="article-eyebrow">
+        <a href="../index.html">Studies</a>
+        <span>/</span>
+        Paperclip
+      </p>
+      <h1 class="article-title">Search for the unsearchable</h1>
+      <p class="article-subtitle">
+        Building a document intelligence tool that lets legal teams ask questions
+        of dense contracts in plain language — and actually trust the answers.
+      </p>
+      <a href="#" class="article-cta">View Paperclip</a>
+    </div>
+
+    <div class="article-meta">
+      <div class="meta-item"><span class="meta-label">Role</span><span class="meta-val">Product Designer</span></div>
+      <div class="meta-item"><span class="meta-label">Year</span><span class="meta-val">2023</span></div>
+      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Web App · Systems</span></div>
+      <div class="meta-item"><span class="meta-label">Team</span><span class="meta-val">2 designers, 5 engineers</span></div>
+    </div>
+
+    <div class="article-img">
+      <img class="article-thumb" src="../images/mockup-3.svg" alt="Product overview" loading="lazy" />
+    </div>
+
+    <article class="article">
+
+      <h2>Why legal search is broken</h2>
+      <p>
+        Legal contracts are structured around defined terms, cross-references, and deeply nested
+        conditions. Full-text search returns noise — searching "termination" in a 200-page
+        contract returns 60 hits spread across unrelated clauses. Associates end up reading
+        documents end-to-end for every review, which is slow and error-prone.
+      </p>
+      <p>
+        Paperclip's bet was that semantic search plus structured extraction could answer
+        the actual questions lawyers ask: "What's the notice period for termination?",
+        "Does this agreement survive expiry?", "What are the indemnification caps?"
+      </p>
+
+      <div class="article-img">
+        <img class="article-thumb" src="../images/mockup-1.svg" alt="Query interface" loading="lazy" />
+      </div>
+
+      <h2>Designing for trust, not just speed</h2>
+      <p>
+        Our biggest design challenge wasn't the query interface — it was making lawyers trust
+        the answers. Early testing showed that if an answer was wrong once, users abandoned
+        the tool entirely and went back to manual review. The stakes are too high for
+        a probabilistic black box.
+      </p>
+      <p>
+        Our solution: every answer is anchored to a source citation. The UI highlights the
+        exact clause in the document alongside the answer, so lawyers can verify at a glance.
+        We also added a confidence indicator — not a numeric score, but a simple "verify this"
+        flag for answers the model rated as low-confidence. Users trusted flagged answers
+        more than unflagged ones because the system was being honest about its uncertainty.
+      </p>
+
+      <div class="article-img">
+        <img class="article-thumb" src="../images/mockup-5.svg" alt="Citation highlight system" loading="lazy" />
+      </div>
+
+      <h2>The review workflow</h2>
+      <p>
+        Beyond single-document Q&A, teams needed to review large batches of contracts against
+        a standard checklist — M&A due diligence, vendor assessments, lease reviews. We built
+        a playbook feature where a team defines a set of questions once, and Paperclip runs
+        them across a folder of documents, returning a structured report.
+      </p>
+      <p>
+        Paperclip reduced first-pass review time by 60% in pilot teams. The largest firm
+        using it processed 1,200 contracts in a single weekend for a time-sensitive deal —
+        something that would have taken a team of eight a full week.
+      </p>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Alex Patel. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="#">Email</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

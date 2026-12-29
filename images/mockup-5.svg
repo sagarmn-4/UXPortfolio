@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Analytics mockup">
+  <defs><linearGradient id="m5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#m5)"/>
+  <circle cx="560" cy="80" r="110" fill="#ffffff" opacity="0.24"/>
+  <rect x="110" y="70" width="420" height="220" rx="14" fill="#ffffff" opacity="0.9"/>
+  <rect x="130" y="92" width="120" height="10" rx="5" fill="#6d28d9" opacity="0.6"/>
+  <g>
+    <rect x="130" y="218" width="40" height="40" rx="5" fill="#7c3aed" opacity="0.35"/>
+    <rect x="186" y="186" width="40" height="72" rx="5" fill="#7c3aed" opacity="0.5"/>
+    <rect x="242" y="158" width="40" height="100" rx="5" fill="#7c3aed" opacity="0.65"/>
+    <rect x="298" y="200" width="40" height="58" rx="5" fill="#7c3aed" opacity="0.45"/>
+    <rect x="354" y="140" width="40" height="118" rx="5" fill="#7c3aed" opacity="0.8"/>
+  </g>
+  <polyline points="150,150 206,166 262,130 318,150 374,118 450,130" fill="none" stroke="#6d28d9" stroke-width="3" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="430" y="120" width="80" height="138" rx="8" fill="#7c3aed" opacity="0.08"/>
+</svg>

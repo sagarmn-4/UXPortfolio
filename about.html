@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .about-body {
+      max-width: var(--prose-w);
+      padding: 0 0 80px;
+    }
+
+    .about-bio {
+      font-size: 17px;
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      margin-bottom: 48px;
+    }
+
+    .about-bio p + p { margin-top: 18px; }
+
+    .about-bio a {
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+    .about-bio a:hover { border-color: var(--fg); }
+
+    .about-section {
+      margin-bottom: 44px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .about-section:nth-child(2) { animation-delay: 0.06s; }
+    .about-section:nth-child(3) { animation-delay: 0.12s; }
+    .about-section:nth-child(4) { animation-delay: 0.18s; }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .section-label::before { content: '['; }
+    .section-label::after  { content: ']'; }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .about-list li {
+      font-size: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .about-list li:first-child { border-top: 1px solid var(--border); }
+
+    .list-name { color: var(--fg); }
+    .list-meta { color: var(--muted); font-size: 13px; text-align: right; flex-shrink: 0; }
+
+    /* Experience timeline */
+    .exp-role { font-weight: 500; }
+    .exp-company { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">A—P</a>
+      <ul class="nav-links">
+        <li><a href="#" class="resume-link">Resume</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-name">About</h1>
+    </section>
+
+    <div class="about-body">
+
+      <div class="about-bio about-section">
+        <p>
+          I'm a product designer with 5+ years of experience across AI, FinTech, SaaS, and consumer technology.
+          I've collaborated with teams at <a href="#">Acme Studio</a>, <a href="#">Nova Labs</a>,
+          <a href="#">Meridian Finance</a>, <a href="#">Cloudform</a>, <a href="#">Sprout</a>, and <a href="#">Pulsar</a>
+          to ship interfaces people actually want to use.
+        </p>
+        <p>
+          Outside client work, I maintain a few open-source UI components and write about interaction patterns
+          on the web. When I'm not designing, you'll find me cycling, reading about cognitive science,
+          or cooking something that takes too long.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <p class="section-label">Tools</p>
+        <ul class="about-list">
+          <li><span class="list-name">Figma</span><span class="list-meta">Primary design tool</span></li>
+          <li><span class="list-name">Claude</span><span class="list-meta">Research & writing</span></li>
+          <li><span class="list-name">Framer</span><span class="list-meta">Prototyping</span></li>
+          <li><span class="list-name">VS Code</span><span class="list-meta">Front-end code</span></li>
+          <li><span class="list-name">Adobe Creative Suite</span><span class="list-meta">Visual production</span></li>
+        </ul>
+      </div>
+
+      <div class="about-section">
+        <p class="section-label">Principles</p>
+        <ul class="about-list">
+          <li><span class="list-name">Systems thinking</span></li>
+          <li><span class="list-name">Interaction design</span></li>
+          <li><span class="list-name">Human-Computer Interaction (HCI)</span></li>
+          <li><span class="list-name">Design tokens & component architecture</span></li>
+          <li><span class="list-name">Accessibility-first design</span></li>
+          <li><span class="list-name">Vibe prototyping</span></li>
+          <li><span class="list-name">Responsive & adaptive layouts</span></li>
+        </ul>
+      </div>
+
+      <div class="about-section">
+        <p class="section-label">Experience</p>
+        <ul class="about-list">
+          <li>
+            <div>
+              <div class="exp-role">Senior Product Designer</div>
+              <div class="exp-company">Acme Studio</div>
+            </div>
+            <span class="list-meta">Jan '25 — Present</span>
+          </li>
+          <li>
+            <div>
+              <div class="exp-role">Product Designer</div>
+              <div class="exp-company">Nova Labs</div>
+            </div>
+            <span class="list-meta">Mar '23 — Dec '24</span>
+          </li>
+          <li>
+            <div>
+              <div class="exp-role">UI/UX Designer</div>
+              <div class="exp-company">Meridian Finance</div>
+            </div>
+            <span class="list-meta">Aug '22 — Feb '23</span>
+          </li>
+          <li>
+            <div>
+              <div class="exp-role">Design Intern</div>
+              <div class="exp-company">Cloudform</div>
+            </div>
+            <span class="list-meta">Jan '22 — Jul '22</span>
+          </li>
+          <li>
+            <div>
+              <div class="exp-role">Freelance Designer</div>
+              <div class="exp-company">Independent</div>
+            </div>
+            <span class="list-meta">Jun '20 — Dec '21</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Alex Patel. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="#">Email</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

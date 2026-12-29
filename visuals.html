@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visuals — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .vis-grid {
+      columns: 3;
+      column-gap: 16px;
+      padding-bottom: 80px;
+    }
+
+    .vis-item {
+      display: block;
+      break-inside: avoid;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      cursor: zoom-in;
+      transition: transform 0.25s cubic-bezier(.22,.61,.36,1),
+                  box-shadow 0.25s cubic-bezier(.22,.61,.36,1);
+    }
+
+    .vis-item:hover {
+      transform: scale(1.015);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+    }
+
+    .vis-placeholder {
+      width: 100%;
+      display: block;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      color: rgba(255,255,255,0.7);
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+    .lightbox-close:hover { color: #fff; }
+
+    @media (max-width: 768px) {
+      .vis-grid { columns: 2; column-gap: 12px; }
+      .vis-item  { margin-bottom: 12px; }
+    }
+    @media (max-width: 480px) {
+      .vis-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">A—P</a>
+      <ul class="nav-links">
+        <li><a href="#" class="resume-link">Resume</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-name">Alex Patel</h1>
+      <p class="hero-desc">
+        Product designer focused on crafting purposeful interfaces.
+        Currently designing at <a href="#">Acme Studio</a>.
+      </p>
+    </section>
+
+    <div class="filter-bar" role="tablist">
+      <a href="index.html"   class="filter-btn" role="tab">Studies</a>
+      <a href="visuals.html" class="filter-btn active" role="tab">Visuals</a>
+      <a href="#"            class="filter-btn" role="tab">Explainers</a>
+    </div>
+
+    <div class="vis-grid" id="visGrid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Alex Patel. All rights reserved.</span>
+      <ul class="footer-links">
+        <li><a href="#">Email</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lbClose">×</span>
+    <div class="lightbox-img" id="lbContent"></div>
+  </div>
+
+  <script>
+    const palettes = [
+      ['#dbeafe','#bfdbfe'],['#fce7f3','#fbcfe8'],['#d1fae5','#a7f3d0'],
+      ['#fef3c7','#fde68a'],['#ede9fe','#ddd6fe'],['#fee2e2','#fecaca'],
+      ['#e0f2fe','#bae6fd'],['#f0fdf4','#bbf7d0'],['#fdf4ff','#f5d0fe'],
+      ['#fff7ed','#fed7aa'],['#f8fafc','#e2e8f0'],['#ecfdf5','#6ee7b7'],
+      ['#fafaf9','#d6d3d1'],['#f0f9ff','#7dd3fc'],['#fef9c3','#fef08a'],
+      ['#eff6ff','#93c5fd'],['#fdf2f8','#f9a8d4'],['#f7fee7','#bef264'],
+    ];
+
+    const heights = [220, 300, 180, 260, 320, 200, 280, 240, 190, 350, 210, 270];
+    const mockup = i => `images/mockup-${((i - 1) % 6) + 1}.svg`;
+
+    const grid = document.getElementById('visGrid');
+    for (let i = 1; i <= 18; i++) {
+      const p = palettes[(i - 1) % palettes.length];
+      const h = heights[(i - 1) % heights.length];
+      const item = document.createElement('div');
+      item.className = 'vis-item';
+      item.style.cssText = `background:linear-gradient(135deg,${p[0]},${p[1]}) center/cover no-repeat;height:${h}px;`;
+      item.style.backgroundImage = `url('${mockup(i)}')`;
+      item.style.backgroundSize = 'cover';
+      item.style.backgroundPosition = 'center';
+      item.setAttribute('title', `Visual ${String(i).padStart(2,'0')}`);
+      item.addEventListener('click', () => openLb(i));
+      grid.appendChild(item);
+    }
+
+    const lb = document.getElementById('lightbox');
+    const lbContent = document.getElementById('lbContent');
+    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+    function openLb(i) {
+      lbContent.style.cssText = `width:720px;max-width:90vw;aspect-ratio:16/9;border-radius:12px;background:#fff url('${mockup(i)}') center/contain no-repeat;`;
+      lbContent.textContent = '';
+      lbContent.setAttribute('aria-label', `Visual ${String(i).padStart(2,'0')}`);
+      lb.classList.add('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lb.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>

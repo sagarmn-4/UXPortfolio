@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Board mockup">
+  <defs><linearGradient id="m6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="1" stop-color="#a5e8ec"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#m6)"/>
+  <circle cx="100" cy="90" r="110" fill="#ffffff" opacity="0.22"/>
+  <g>
+    <rect x="110" y="80" width="128" height="200" rx="12" fill="#ffffff" opacity="0.85"/>
+    <rect x="256" y="80" width="128" height="200" rx="12" fill="#ffffff" opacity="0.7"/>
+    <rect x="402" y="80" width="128" height="200" rx="12" fill="#ffffff" opacity="0.55"/>
+  </g>
+  <rect x="126" y="98" width="60" height="8" rx="4" fill="#0e7490" opacity="0.5"/>
+  <rect x="126" y="120" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.22"/>
+  <rect x="126" y="162" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.16"/>
+  <rect x="272" y="98" width="60" height="8" rx="4" fill="#0e7490" opacity="0.4"/>
+  <rect x="272" y="120" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.18"/>
+  <rect x="272" y="162" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.13"/>
+  <rect x="272" y="204" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.13"/>
+  <rect x="418" y="98" width="60" height="8" rx="4" fill="#0e7490" opacity="0.35"/>
+  <rect x="418" y="120" width="96" height="34" rx="7" fill="#06b6d4" opacity="0.14"/>
+</svg>
