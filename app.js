@@ -1,0 +1,173 @@
+// Tiny JSON-driven renderer. Reads /content.json and builds each page
+// based on <body data-page="..."> (and ?slug= for study pages).
+
+const PAGE_TITLE = "Portfolio";
+
+const esc = (s) => String(s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+// Presentation-only data for the visuals grid (not content).
+const VIS_PALETTES = [
+  ["#dbeafe","#bfdbfe"],["#fce7f3","#fbcfe8"],["#d1fae5","#a7f3d0"],
+  ["#fef3c7","#fde68a"],["#ede9fe","#ddd6fe"],["#fee2e2","#fecaca"],
+  ["#e0f2fe","#bae6fd"],["#f0fdf4","#bbf7d0"],["#fdf4ff","#f5d0fe"],
+  ["#fff7ed","#fed7aa"],["#f8fafc","#e2e8f0"],["#ecfdf5","#6ee7b7"],
+  ["#fafaf9","#d6d3d1"],["#f0f9ff","#7dd3fc"],["#fef9c3","#fef08a"],
+  ["#eff6ff","#93c5fd"],["#fdf2f8","#f9a8d4"],["#f7fee7","#bef264"],
+];
+const VIS_HEIGHTS = [220, 300, 180, 260, 320, 200, 280, 240, 190, 350, 210, 270];
+const mockup = (i) => `/images/mockup-${((i - 1) % 6) + 1}.svg`;
+
+function navHtml(c) {
+  return `
+  <nav><div class="nav-inner">
+    <a href="/index.html" class="nav-logo">${esc(c.owner.logo)}</a>
+    <ul class="nav-links">
+      <li><a href="${esc(c.owner.resumeUrl)}" class="resume-link">Resume</a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+  </div></nav>`;
+}
+
+function footerHtml(c) {
+  const links = c.social.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join("");
+  return `
+  <footer><div class="footer-inner">
+    <span class="footer-copy">© ${esc(c.owner.copyrightYear)} ${esc(c.owner.name)}. All rights reserved.</span>
+    <ul class="footer-links">${links}</ul>
+  </div></footer>`;
+}
+
+function heroHtml(c) {
+  return `
+  <section class="hero">
+    <h1 class="hero-name">${esc(c.owner.name)}</h1>
+    <p class="hero-desc">${esc(c.owner.tagline)} Currently designing at <a href="${esc(c.owner.employerUrl)}">${esc(c.owner.employer)}</a>.</p>
+  </section>`;
+}
+
+function tabsHtml(c, active) {
+  const btns = c.tabs.map(t =>
+    `<a href="${esc(t.href)}" class="filter-btn${t.key === active ? " active" : ""}" role="tab">${esc(t.label)}</a>`
+  ).join("");
+  return `<div class="filter-bar" role="tablist" aria-label="Content filter">${btns}</div>`;
+}
+
+/* ─── Pages ─────────────────────────────────────────────────── */
+
+function renderIndex(c) {
+  const cards = c.studies.map(s => `
+    <a href="/studies/study.html?slug=${encodeURIComponent(s.slug)}" class="card ${esc(s.theme)}">
+      <img class="card-thumb" src="${esc(s.thumb)}" alt="${esc(s.cardTitle)} preview" loading="lazy" />
+      <div class="card-body">
+        <div class="card-meta">
+          ${s.tags.map(t => `<span class="card-tag">${esc(t)}</span>`).join("")}
+          <span class="card-year">${esc(s.year)}</span>
+        </div>
+        <h2 class="card-title">${esc(s.cardTitle)}</h2>
+        <p class="card-desc">${esc(s.cardDesc)}</p>
+      </div>
+    </a>`).join("");
+  return `${navHtml(c)}<main>${heroHtml(c)}${tabsHtml(c, "studies")}<div class="grid">${cards}</div></main>${footerHtml(c)}`;
+}
+
+function renderVisuals(c) {
+  document.title = `Visuals — ${PAGE_TITLE}`;
+  const html = `${navHtml(c)}<main>${heroHtml(c)}${tabsHtml(c, "visuals")}
+    <div class="vis-grid" id="visGrid"></div></main>${footerHtml(c)}
+    <div class="lightbox" id="lightbox"><span class="lightbox-close" id="lbClose">×</span><div class="lightbox-img" id="lbContent"></div></div>`;
+  document.getElementById("app").innerHTML = html;
+
+  const grid = document.getElementById("visGrid");
+  for (let i = 1; i <= c.visuals.count; i++) {
+    const p = VIS_PALETTES[(i - 1) % VIS_PALETTES.length];
+    const h = VIS_HEIGHTS[(i - 1) % VIS_HEIGHTS.length];
+    const item = document.createElement("div");
+    item.className = "vis-item";
+    item.style.cssText = `background:linear-gradient(135deg,${p[0]},${p[1]});height:${h}px;`;
+    item.style.backgroundImage = `url('${mockup(i)}')`;
+    item.style.backgroundSize = "cover";
+    item.style.backgroundPosition = "center";
+    item.setAttribute("title", `Visual ${String(i).padStart(2, "0")}`);
+    item.addEventListener("click", () => openLb(i));
+    grid.appendChild(item);
+  }
+
+  const lb = document.getElementById("lightbox");
+  const lbContent = document.getElementById("lbContent");
+  document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+  function openLb(i) {
+    lbContent.style.cssText = `width:720px;max-width:90vw;aspect-ratio:16/9;border-radius:12px;background:#fff url('${mockup(i)}') center/contain no-repeat;`;
+    lbContent.setAttribute("aria-label", `Visual ${String(i).padStart(2, "0")}`);
+    lb.classList.add("open");
+  }
+  return null; // already injected
+}
+
+function renderAbout(c) {
+  document.title = `About — ${PAGE_TITLE}`;
+  const a = c.about;
+  const bio = a.bio.map(p => `<p>${p}</p>`).join("");
+  const list = (items) => `<ul class="about-list">${items}</ul>`;
+  const tools = list(a.tools.map(t => `<li><span class="list-name">${esc(t.name)}</span><span class="list-meta">${esc(t.meta)}</span></li>`).join(""));
+  const principles = list(a.principles.map(p => `<li><span class="list-name">${esc(p)}</span></li>`).join(""));
+  const exp = list(a.experience.map(e => `<li><div><div class="exp-role">${esc(e.role)}</div><div class="exp-company">${esc(e.company)}</div></div><span class="list-meta">${esc(e.dates)}</span></li>`).join(""));
+  return `${navHtml(c)}<main>
+    <section class="hero"><h1 class="hero-name">About</h1></section>
+    <div class="about-body">
+      <div class="about-bio about-section">${bio}</div>
+      <div class="about-section"><p class="section-label">Tools</p>${tools}</div>
+      <div class="about-section"><p class="section-label">Principles</p>${principles}</div>
+      <div class="about-section"><p class="section-label">Experience</p>${exp}</div>
+    </div></main>${footerHtml(c)}`;
+}
+
+function renderStudy(c) {
+  const slug = new URLSearchParams(location.search).get("slug");
+  const s = c.studies.find(x => x.slug === slug) || c.studies[0];
+  document.title = `${s.title} — ${PAGE_TITLE}`;
+
+  const meta = s.meta.map(m => `<div class="meta-item"><span class="meta-label">${esc(m.label)}</span><span class="meta-val">${esc(m.value)}</span></div>`).join("");
+  const blocks = s.blocks.map(b => {
+    if (b.t === "h2") return `<h2>${esc(b.text)}</h2>`;
+    if (b.t === "p") return `<p>${b.html}</p>`;
+    if (b.t === "img") return `<div class="article-img"><img class="article-thumb" src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy" /></div>`;
+    return "";
+  }).join("");
+
+  return `${navHtml(c)}<main>
+    <div class="article-hero">
+      <p class="article-eyebrow"><a href="/index.html">Studies</a><span>/</span>${esc(s.title)}</p>
+      <h1 class="article-title">${esc(s.title)}</h1>
+      <p class="article-subtitle">${esc(s.subtitle)}</p>
+      <a href="${esc(s.cta.url)}" class="article-cta">${esc(s.cta.label)}</a>
+    </div>
+    <div class="article-meta">${meta}</div>
+    <div class="article-img"><img class="article-thumb" src="${esc(s.heroImage.src)}" alt="${esc(s.heroImage.alt)}" loading="lazy" /></div>
+    <article class="article">${blocks}</article>
+  </main>${footerHtml(c)}`;
+}
+
+const RENDERERS = { index: renderIndex, visuals: renderVisuals, about: renderAbout, study: renderStudy };
+
+async function main() {
+  const page = document.body.dataset.page || "index";
+  let content;
+  try {
+    const res = await fetch("/content.json", { cache: "no-cache" });
+    content = await res.json();
+  } catch (e) {
+    document.getElementById("app").innerHTML =
+      `<main><section class="hero"><h1 class="hero-name">Can't load content</h1>
+       <p class="hero-desc">content.json failed to load. Serve the site over http (not file://).</p></section></main>`;
+    return;
+  }
+  const render = RENDERERS[page] || renderIndex;
+  const html = render(content);
+  if (html !== null) document.getElementById("app").innerHTML = html;
+}
+
+main();
