@@ -1,0 +1,12 @@
+# Local preview helpers
+serve.py
+*.pid
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+.vscode/
+.idea/
