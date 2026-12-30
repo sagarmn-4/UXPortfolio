@@ -1,7 +1,7 @@
 {
   "owner": {
-    "name": "Alex Patel",
-    "logo": "A—P",
+    "name": "John Smith",
+    "logo": "JS",
     "tagline": "Product designer focused on crafting purposeful interfaces.",
     "employer": "Acme Studio",
     "employerUrl": "#",
@@ -53,13 +53,13 @@
     {
       "slug": "livestroke",
       "theme": "card-1",
-      "year": 2024,
+      "year": 2025,
       "tags": ["Mobile", "0→1"],
       "thumb": "/images/preview-1.svg",
       "cardTitle": "LiveStroke — Real-time collaboration for creative teams",
       "cardDesc": "Designing a multiplayer canvas tool that keeps async teams in sync without the noise.",
       "title": "Making a gradient border feel simple",
-      "subtitle": "Building a React component with a small public API that hides the complexity of animating CSS gradient borders.",
+      "subtitle": "Building an intelligence tool with AI for Design System compatibility",
       "cta": { "label": "Open LiveStroke Playground", "url": "#" },
       "meta": [
         { "label": "Role", "value": "Design + Engineering" },
