@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Editor — Portfolio</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Admin chrome (overrides site body layout) */
+    body { display: block; height: 100vh; overflow: hidden; background: #fafafa; }
+    .adm { display: flex; flex-direction: column; height: 100vh; }
+
+    .adm-bar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .adm-bar h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; margin-right: 8px; }
+    .adm-bar select, .adm-bar .btn { font-family: inherit; font-size: 13px; }
+    .adm-bar .spacer { flex: 1; }
+    .adm-status { font-size: 12px; color: var(--muted); min-width: 140px; text-align: right; }
+
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--fg);
+      padding: 7px 13px; border-radius: 7px; cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--hover-bg); }
+    .btn.primary { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+    .btn.primary:hover { background: #333; }
+    .btn.danger { color: #b91c1c; }
+    .btn.sm { padding: 3px 8px; font-size: 12px; border-radius: 5px; }
+
+    .adm-main { display: grid; grid-template-columns: minmax(380px, 1fr) 1fr; flex: 1; overflow: hidden; }
+    .adm-editor { overflow-y: auto; padding: 20px 22px 80px; border-right: 1px solid var(--border); background: #fff; }
+    .adm-preview { overflow-y: auto; background: #fff; }
+
+    .adm-group { margin-bottom: 26px; }
+    .adm-group > h2 {
+      font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .adm-field { margin-bottom: 12px; }
+    .adm-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .adm-field input[type=text], .adm-field input[type=number], .adm-field textarea, .adm-field select {
+      width: 100%; font-family: inherit; font-size: 14px; color: var(--fg);
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: #fff;
+    }
+    .adm-field textarea { resize: vertical; min-height: 56px; line-height: 1.5; }
+    .adm-row { display: flex; gap: 10px; }
+    .adm-row > * { flex: 1; }
+
+    /* chips (tags) */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; background: var(--tag-bg); border-radius: 5px; padding: 3px 4px 3px 9px; font-size: 13px; }
+    .chip button { border: none; background: none; cursor: pointer; color: var(--muted); font-size: 14px; line-height: 1; padding: 0 2px; }
+    .chip button:hover { color: #b91c1c; }
+
+    /* meta rows */
+    .kv { display: flex; gap: 8px; margin-bottom: 8px; }
+    .kv input { flex: 1; }
+
+    /* block editor */
+    .block { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+    .block-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .block-head .tag { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-right: auto; }
+    .toolbar { display: flex; gap: 4px; margin-bottom: 6px; }
+    .toolbar button { border: 1px solid var(--border); background: #fff; border-radius: 5px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
+    .toolbar button:hover { background: var(--hover-bg); }
+    .editable {
+      border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; min-height: 48px;
+      font-size: 14px; line-height: 1.6; outline: none;
+    }
+    .editable:focus { border-color: #999; }
+    .editable code { background: var(--tag-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .add-block { display: flex; gap: 8px; margin-top: 8px; }
+
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+    /* preview framing */
+    .pv-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 22px 0; }
+    #cardPreview { padding: 10px 22px 0; max-width: 420px; }
+    #cardPreview .card { cursor: default; }
+    #cardPreview .card:hover { transform: none; box-shadow: none; }
+  </style>
+</head>
+<body data-admin>
+  <div class="adm">
+    <div class="adm-bar">
+      <h1>Content Editor</h1>
+      <select id="studySelect" title="Choose a case study"></select>
+      <button class="btn sm" id="newBtn">+ New</button>
+      <button class="btn sm danger" id="delBtn">Delete</button>
+      <span class="spacer"></span>
+      <button class="btn" id="downloadBtn">Download JSON</button>
+      <button class="btn primary" id="saveBtn">Save to content.json</button>
+      <span class="adm-status" id="status"></span>
+    </div>
+
+    <div class="adm-main">
+      <div class="adm-editor" id="editor"><!-- form injected --></div>
+      <div class="adm-preview">
+        <div class="pv-label">Card (home grid)</div>
+        <div id="cardPreview"></div>
+        <div class="pv-label">Case study page</div>
+        <div id="preview"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const IMAGES = [
+      "/images/preview-1.svg","/images/preview-2.svg","/images/preview-3.svg","/images/preview-4.svg",
+      "/images/mockup-1.svg","/images/mockup-2.svg","/images/mockup-3.svg",
+      "/images/mockup-4.svg","/images/mockup-5.svg","/images/mockup-6.svg"
+    ];
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    let content = null;   // full content.json object
+    let idx = 0;          // selected study index
+    let cur = null;       // working study object (reference into content.studies[idx])
+    let fileHandle = null;
+    let focusedEditable = null;
+
+    function status(msg) { document.getElementById("status").textContent = msg; }
+
+    function blankStudy() {
+      return {
+        slug: "new-study", theme: "card-1", year: new Date().getFullYear(),
+        tags: ["Tag"], thumb: "/images/preview-1.svg",
+        cardTitle: "New project — short headline", cardDesc: "One-line description for the home grid.",
+        title: "New case study title", subtitle: "A sentence describing what this project is about.",
+        cta: { label: "View project", url: "#" },
+        meta: [ { label: "Role", value: "Designer" }, { label: "Year", value: String(new Date().getFullYear()) } ],
+        heroImage: { src: "/images/mockup-1.svg", alt: "Hero preview" },
+        blocks: [ { t: "h2", text: "Section heading" }, { t: "p", html: "Write your first paragraph here." } ]
+      };
+    }
+
+    /* ── load ─────────────────────────────────────────── */
+    async function load() {
+      const res = await fetch("/content.json", { cache: "no-cache" });
+      content = await res.json();
+      const sel = document.getElementById("studySelect");
+      sel.innerHTML = content.studies.map((s, i) => `<option value="${i}">${esc(s.cardTitle || s.title || s.slug)}</option>`).join("");
+      sel.value = "0";
+      selectStudy(0);
+    }
+
+    function selectStudy(i) {
+      idx = i; cur = content.studies[i];
+      document.getElementById("studySelect").value = String(i);
+      renderForm(); renderAll();
+    }
+
+    function refreshSelectLabels() {
+      const sel = document.getElementById("studySelect");
+      [...sel.options].forEach((o, i) => { o.textContent = content.studies[i].cardTitle || content.studies[i].title || content.studies[i].slug; });
+    }
+
+    /* ── form ─────────────────────────────────────────── */
+    function renderForm() {
+      const datalist = `<datalist id="imglist">${IMAGES.map(s => `<option value="${s}">`).join("")}</datalist>`;
+      document.getElementById("editor").innerHTML = datalist + `
+        <div class="adm-group">
+          <h2>Card (home grid)</h2>
+          <div class="adm-field"><label>Card title</label><input type="text" id="f-cardTitle"></div>
+          <div class="adm-field"><label>Card description</label><textarea id="f-cardDesc"></textarea></div>
+          <div class="adm-row">
+            <div class="adm-field"><label>Year</label><input type="number" id="f-year"></div>
+            <div class="adm-field"><label>Thumbnail</label><input type="text" list="imglist" id="f-thumb"></div>
+          </div>
+          <div class="adm-field"><label>Tags</label><div class="chips" id="f-tags"></div></div>
+        </div>
+
+        <div class="adm-group">
+          <h2>Case study page</h2>
+          <div class="adm-field"><label>Slug (URL: /studies/study.html?slug=…)</label><input type="text" id="f-slug"></div>
+          <div class="adm-field"><label>Title</label><input type="text" id="f-title"></div>
+          <div class="adm-field"><label>Subtitle</label><textarea id="f-subtitle"></textarea></div>
+          <div class="adm-row">
+            <div class="adm-field"><label>Button label</label><input type="text" id="f-ctaLabel"></div>
+            <div class="adm-field"><label>Button URL</label><input type="text" id="f-ctaUrl"></div>
+          </div>
+          <div class="adm-row">
+            <div class="adm-field"><label>Hero image</label><input type="text" list="imglist" id="f-heroSrc"></div>
+            <div class="adm-field"><label>Hero image alt</label><input type="text" id="f-heroAlt"></div>
+          </div>
+          <div class="adm-field"><label>Meta row (label / value)</label><div id="f-meta"></div>
+            <button class="btn sm" id="addMeta">+ Add meta row</button></div>
+        </div>
+
+        <div class="adm-group">
+          <h2>Article body</h2>
+          <div id="f-blocks"></div>
+          <div class="add-block">
+            <button class="btn sm" data-add="h2">+ Heading</button>
+            <button class="btn sm" data-add="p">+ Paragraph</button>
+            <button class="btn sm" data-add="img">+ Image</button>
+          </div>
+          <p class="hint">In paragraphs, select text and use <b>Code</b> or <b>Link</b> — no need to type tags.</p>
+        </div>`;
+
+      // simple fields
+      bindText("f-cardTitle", v => { cur.cardTitle = v; refreshSelectLabels(); });
+      bindArea("f-cardDesc", v => cur.cardDesc = v);
+      bindText("f-year", v => cur.year = Number(v) || v, "year");
+      bindText("f-thumb", v => cur.thumb = v);
+      bindText("f-slug", v => cur.slug = v);
+      bindText("f-title", v => { cur.title = v; refreshSelectLabels(); });
+      bindArea("f-subtitle", v => cur.subtitle = v);
+      bindText("f-ctaLabel", v => cur.cta.label = v);
+      bindText("f-ctaUrl", v => cur.cta.url = v);
+      bindText("f-heroSrc", v => cur.heroImage.src = v);
+      bindText("f-heroAlt", v => cur.heroImage.alt = v);
+
+      setVal("f-cardTitle", cur.cardTitle); setVal("f-cardDesc", cur.cardDesc);
+      setVal("f-year", cur.year); setVal("f-thumb", cur.thumb);
+      setVal("f-slug", cur.slug); setVal("f-title", cur.title); setVal("f-subtitle", cur.subtitle);
+      setVal("f-ctaLabel", cur.cta?.label); setVal("f-ctaUrl", cur.cta?.url);
+      setVal("f-heroSrc", cur.heroImage?.src); setVal("f-heroAlt", cur.heroImage?.alt);
+
+      renderTags(); renderMeta(); renderBlocks();
+
+      document.getElementById("addMeta").onclick = () => { cur.meta.push({ label: "Label", value: "Value" }); renderMeta(); renderAll(); };
+      document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => addBlock(b.dataset.add));
+    }
+
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+    function bindText(id, fn) { const el = document.getElementById(id); el.addEventListener("input", () => { fn(el.value); renderAll(); }); }
+    function bindArea(id, fn) { bindText(id, fn); }
+
+    /* ── tags ─────────────────────────────────────────── */
+    function renderTags() {
+      const wrap = document.getElementById("f-tags");
+      wrap.innerHTML = cur.tags.map((t, i) => `<span class="chip">${esc(t)}<button data-i="${i}" title="Remove">×</button></span>`).join("")
+        + `<button class="btn sm" id="addTag">+ Tag</button>`;
+      wrap.querySelectorAll(".chip button").forEach(b => b.onclick = () => { cur.tags.splice(+b.dataset.i, 1); renderTags(); renderAll(); });
+      document.getElementById("addTag").onclick = () => {
+        const t = prompt("New tag:"); if (t) { cur.tags.push(t); renderTags(); renderAll(); }
+      };
+    }
+
+    /* ── meta ─────────────────────────────────────────── */
+    function renderMeta() {
+      const wrap = document.getElementById("f-meta");
+      wrap.innerHTML = cur.meta.map((m, i) => `
+        <div class="kv">
+          <input type="text" value="${esc(m.label)}" data-i="${i}" data-k="label" placeholder="Label">
+          <input type="text" value="${esc(m.value)}" data-i="${i}" data-k="value" placeholder="Value">
+          <button class="btn sm danger" data-del="${i}">×</button>
+        </div>`).join("");
+      wrap.querySelectorAll("input").forEach(inp => inp.addEventListener("input", () => {
+        cur.meta[+inp.dataset.i][inp.dataset.k] = inp.value; renderAll();
+      }));
+      wrap.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { cur.meta.splice(+b.dataset.del, 1); renderMeta(); renderAll(); });
+    }
+
+    /* ── blocks ───────────────────────────────────────── */
+    function addBlock(t) {
+      const b = t === "h2" ? { t: "h2", text: "New heading" }
+        : t === "p" ? { t: "p", html: "New paragraph." }
+          : { t: "img", src: "/images/mockup-1.svg", alt: "Image" };
+      cur.blocks.push(b); renderBlocks(); renderAll();
+    }
+
+    function renderBlocks() {
+      const wrap = document.getElementById("f-blocks");
+      wrap.innerHTML = "";
+      cur.blocks.forEach((b, i) => {
+        const row = document.createElement("div");
+        row.className = "block";
+        const controls = `
+          <div class="block-head">
+            <span class="tag">${b.t === "h2" ? "Heading" : b.t === "p" ? "Paragraph" : "Image"}</span>
+            <button class="btn sm" data-mv="-1" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button class="btn sm" data-mv="1" ${i === cur.blocks.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="btn sm danger" data-del>×</button>
+          </div>`;
+        let body = "";
+        if (b.t === "h2") body = `<input type="text" class="bl-h" value="${esc(b.text)}" style="width:100%;font-family:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--border);border-radius:7px;">`;
+        else if (b.t === "p") body = `
+          <div class="toolbar">
+            <button data-cmd="bold"><b>B</b></button>
+            <button data-cmd="italic"><i>I</i></button>
+            <button data-cmd="code">Code</button>
+            <button data-cmd="link">Link</button>
+          </div>
+          <div class="editable" contenteditable="true">${b.html}</div>`;
+        else body = `
+          <div class="adm-row">
+            <div class="adm-field" style="margin:0"><label>Source</label><input type="text" list="imglist" class="bl-src" value="${esc(b.src)}"></div>
+            <div class="adm-field" style="margin:0"><label>Alt text</label><input type="text" class="bl-alt" value="${esc(b.alt)}"></div>
+          </div>`;
+        row.innerHTML = controls + body;
+
+        row.querySelector("[data-del]").onclick = () => { cur.blocks.splice(i, 1); renderBlocks(); renderAll(); };
+        row.querySelector('[data-mv="-1"]').onclick = () => move(i, -1);
+        row.querySelector('[data-mv="1"]').onclick = () => move(i, 1);
+
+        if (b.t === "h2") row.querySelector(".bl-h").addEventListener("input", e => { b.text = e.target.value; renderAll(); });
+        if (b.t === "p") {
+          const ed = row.querySelector(".editable");
+          ed.addEventListener("focus", () => focusedEditable = ed);
+          ed.addEventListener("input", () => { b.html = ed.innerHTML; renderPreview(); });
+          row.querySelectorAll(".toolbar button").forEach(btn => btn.onclick = (ev) => {
+            ev.preventDefault(); ed.focus(); runCmd(btn.dataset.cmd); b.html = ed.innerHTML; renderPreview();
+          });
+        }
+        if (b.t === "img") {
+          row.querySelector(".bl-src").addEventListener("input", e => { b.src = e.target.value; renderAll(); });
+          row.querySelector(".bl-alt").addEventListener("input", e => { b.alt = e.target.value; renderAll(); });
+        }
+        wrap.appendChild(row);
+      });
+    }
+
+    function move(i, d) {
+      const j = i + d; if (j < 0 || j >= cur.blocks.length) return;
+      [cur.blocks[i], cur.blocks[j]] = [cur.blocks[j], cur.blocks[i]];
+      renderBlocks(); renderAll();
+    }
+
+    function runCmd(cmd) {
+      if (cmd === "bold" || cmd === "italic") { document.execCommand(cmd); return; }
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      if (cmd === "code") {
+        const el = document.createElement("code");
+        try { range.surroundContents(el); } catch { el.appendChild(range.extractContents()); range.insertNode(el); }
+      } else if (cmd === "link") {
+        const url = prompt("Link URL:", "https://"); if (!url) return;
+        const a = document.createElement("a"); a.href = url;
+        try { range.surroundContents(a); } catch { a.appendChild(range.extractContents()); range.insertNode(a); }
+      }
+      sel.removeAllRanges();
+    }
+
+    /* ── preview ──────────────────────────────────────── */
+    function renderAll() { renderCardPreview(); renderPreview(); }
+
+    function renderCardPreview() {
+      document.getElementById("cardPreview").innerHTML = `
+        <a class="card ${esc(cur.theme || "card-1")}">
+          <img class="card-thumb" src="${esc(cur.thumb)}" alt="">
+          <div class="card-body">
+            <div class="card-meta">
+              ${cur.tags.map(t => `<span class="card-tag">${esc(t)}</span>`).join("")}
+              <span class="card-year">${esc(cur.year)}</span>
+            </div>
+            <h2 class="card-title">${esc(cur.cardTitle)}</h2>
+            <p class="card-desc">${esc(cur.cardDesc)}</p>
+          </div>
+        </a>`;
+    }
+
+    function renderPreview() {
+      const meta = cur.meta.map(m => `<div class="meta-item"><span class="meta-label">${esc(m.label)}</span><span class="meta-val">${esc(m.value)}</span></div>`).join("");
+      const blocks = cur.blocks.map(b =>
+        b.t === "h2" ? `<h2>${esc(b.text)}</h2>`
+          : b.t === "p" ? `<p>${b.html}</p>`
+            : `<div class="article-img"><img class="article-thumb" src="${esc(b.src)}" alt="${esc(b.alt)}"></div>`
+      ).join("");
+      document.getElementById("preview").innerHTML = `
+        <main style="padding:0 22px">
+          <div class="article-hero">
+            <p class="article-eyebrow"><a href="#">Studies</a><span>/</span>${esc(cur.title)}</p>
+            <h1 class="article-title">${esc(cur.title)}</h1>
+            <p class="article-subtitle">${esc(cur.subtitle)}</p>
+            <a class="article-cta">${esc(cur.cta?.label)}</a>
+          </div>
+          <div class="article-meta">${meta}</div>
+          <div class="article-img"><img class="article-thumb" src="${esc(cur.heroImage?.src)}" alt="${esc(cur.heroImage?.alt)}"></div>
+          <article class="article">${blocks}</article>
+        </main>`;
+    }
+
+    /* ── save / download ──────────────────────────────── */
+    function serialize() { return JSON.stringify(content, null, 2) + "\n"; }
+
+    async function save() {
+      const json = serialize();
+      if (window.showOpenFilePicker) {
+        try {
+          if (!fileHandle) {
+            [fileHandle] = await window.showOpenFilePicker({
+              types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+            });
+          }
+          const perm = await fileHandle.requestPermission({ mode: "readwrite" });
+          if (perm !== "granted") throw new Error("permission denied");
+          const w = await fileHandle.createWritable();
+          await w.write(json); await w.close();
+          status("Saved to content.json ✓  (refresh the site)");
+          return;
+        } catch (e) { status("Picker cancelled — downloading instead"); }
+      }
+      download(json);
+    }
+
+    function download(json) {
+      const blob = new Blob([json || serialize()], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "content.json"; a.click();
+      URL.revokeObjectURL(a.href);
+      status("Downloaded content.json — move it into the site folder");
+    }
+
+    document.getElementById("studySelect").onchange = e => selectStudy(+e.target.value);
+    document.getElementById("newBtn").onclick = () => {
+      content.studies.push(blankStudy());
+      const i = content.studies.length - 1;
+      const sel = document.getElementById("studySelect");
+      sel.insertAdjacentHTML("beforeend", `<option value="${i}">${esc(content.studies[i].cardTitle)}</option>`);
+      selectStudy(i);
+    };
+    document.getElementById("delBtn").onclick = () => {
+      if (content.studies.length <= 1) { status("Can't delete the last study"); return; }
+      if (!confirm(`Delete "${cur.cardTitle || cur.slug}"?`)) return;
+      content.studies.splice(idx, 1);
+      const sel = document.getElementById("studySelect");
+      sel.innerHTML = content.studies.map((s, i) => `<option value="${i}">${esc(s.cardTitle || s.title || s.slug)}</option>`).join("");
+      selectStudy(Math.max(0, idx - 1));
+    };
+    document.getElementById("saveBtn").onclick = save;
+    document.getElementById("downloadBtn").onclick = () => download();
+
+    load().catch(() => status("Couldn't load content.json — serve over http"));
+  </script>
+</body>
+</html>
