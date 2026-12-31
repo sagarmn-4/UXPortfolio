@@ -1,11 +1,16 @@
-// Tiny JSON-driven renderer. Reads /content.json and builds each page
+// Tiny JSON-driven renderer. Reads content.json and builds each page
 // based on <body data-page="..."> (and ?slug= for study pages).
+// Paths are base-relative so the site works at any URL (root or a
+// GitHub Pages project subpath). <body data-base="../"> on nested pages.
 
 const PAGE_TITLE = "Portfolio";
+const BASE = document.body.dataset.base || "";
 
-const esc = (s) => String(s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-  .replace(/"/g, "&quot;");
+// Prefix a site-relative path with BASE; leave anchors/absolute/external URLs alone.
+const url = (p) => (!p || /^(https?:|\/\/|\/|#|mailto:|tel:)/.test(p)) ? (p || "#") : BASE + p;
+
+const esc = (s) => String(s ?? "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Presentation-only data for the visuals grid (not content).
 const VIS_PALETTES = [
@@ -17,21 +22,21 @@ const VIS_PALETTES = [
   ["#eff6ff","#93c5fd"],["#fdf2f8","#f9a8d4"],["#f7fee7","#bef264"],
 ];
 const VIS_HEIGHTS = [220, 300, 180, 260, 320, 200, 280, 240, 190, 350, 210, 270];
-const mockup = (i) => `/images/mockup-${((i - 1) % 6) + 1}.svg`;
+const mockup = (i) => url(`images/mockup-${((i - 1) % 6) + 1}.svg`);
 
 function navHtml(c) {
   return `
   <nav><div class="nav-inner">
-    <a href="/index.html" class="nav-logo">${esc(c.owner.logo)}</a>
+    <a href="${url("index.html")}" class="nav-logo">${esc(c.owner.logo)}</a>
     <ul class="nav-links">
-      <li><a href="${esc(c.owner.resumeUrl)}" class="resume-link">Resume</a></li>
-      <li><a href="/about.html">About</a></li>
+      <li><a href="${url(c.owner.resumeUrl)}" class="resume-link">Resume</a></li>
+      <li><a href="${url("about.html")}">About</a></li>
     </ul>
   </div></nav>`;
 }
 
 function footerHtml(c) {
-  const links = c.social.map(s => `<li><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join("");
+  const links = c.social.map(s => `<li><a href="${url(s.url)}">${esc(s.label)}</a></li>`).join("");
   return `
   <footer><div class="footer-inner">
     <span class="footer-copy">© ${esc(c.owner.copyrightYear)} ${esc(c.owner.name)}. All rights reserved.</span>
@@ -43,13 +48,13 @@ function heroHtml(c) {
   return `
   <section class="hero">
     <h1 class="hero-name">${esc(c.owner.name)}</h1>
-    <p class="hero-desc">${esc(c.owner.tagline)} Currently designing at <a href="${esc(c.owner.employerUrl)}">${esc(c.owner.employer)}</a>.</p>
+    <p class="hero-desc">${esc(c.owner.tagline)} Currently designing at <a href="${url(c.owner.employerUrl)}">${esc(c.owner.employer)}</a>.</p>
   </section>`;
 }
 
 function tabsHtml(c, active) {
   const btns = c.tabs.map(t =>
-    `<a href="${esc(t.href)}" class="filter-btn${t.key === active ? " active" : ""}" role="tab">${esc(t.label)}</a>`
+    `<a href="${url(t.href)}" class="filter-btn${t.key === active ? " active" : ""}" role="tab">${esc(t.label)}</a>`
   ).join("");
   return `<div class="filter-bar" role="tablist" aria-label="Content filter">${btns}</div>`;
 }
@@ -58,8 +63,8 @@ function tabsHtml(c, active) {
 
 function renderIndex(c) {
   const cards = c.studies.map(s => `
-    <a href="/studies/study.html?slug=${encodeURIComponent(s.slug)}" class="card ${esc(s.theme)}">
-      <img class="card-thumb" src="${esc(s.thumb)}" alt="${esc(s.cardTitle)} preview" loading="lazy" />
+    <a href="${url(`studies/study.html?slug=${encodeURIComponent(s.slug)}`)}" class="card ${esc(s.theme)}">
+      <img class="card-thumb" src="${url(s.thumb)}" alt="${esc(s.cardTitle)} preview" loading="lazy" />
       <div class="card-body">
         <div class="card-meta">
           ${s.tags.map(t => `<span class="card-tag">${esc(t)}</span>`).join("")}
@@ -134,19 +139,19 @@ function renderStudy(c) {
   const blocks = s.blocks.map(b => {
     if (b.t === "h2") return `<h2>${esc(b.text)}</h2>`;
     if (b.t === "p") return `<p>${b.html}</p>`;
-    if (b.t === "img") return `<div class="article-img"><img class="article-thumb" src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy" /></div>`;
+    if (b.t === "img") return `<div class="article-img"><img class="article-thumb" src="${url(b.src)}" alt="${esc(b.alt)}" loading="lazy" /></div>`;
     return "";
   }).join("");
 
   return `${navHtml(c)}<main>
     <div class="article-hero">
-      <p class="article-eyebrow"><a href="/index.html">Studies</a><span>/</span>${esc(s.title)}</p>
+      <p class="article-eyebrow"><a href="${url("index.html")}">Studies</a><span>/</span>${esc(s.title)}</p>
       <h1 class="article-title">${esc(s.title)}</h1>
       <p class="article-subtitle">${esc(s.subtitle)}</p>
-      <a href="${esc(s.cta.url)}" class="article-cta">${esc(s.cta.label)}</a>
+      <a href="${url(s.cta.url)}" class="article-cta">${esc(s.cta.label)}</a>
     </div>
     <div class="article-meta">${meta}</div>
-    <div class="article-img"><img class="article-thumb" src="${esc(s.heroImage.src)}" alt="${esc(s.heroImage.alt)}" loading="lazy" /></div>
+    <div class="article-img"><img class="article-thumb" src="${url(s.heroImage.src)}" alt="${esc(s.heroImage.alt)}" loading="lazy" /></div>
     <article class="article">${blocks}</article>
   </main>${footerHtml(c)}`;
 }
@@ -157,7 +162,7 @@ async function main() {
   const page = document.body.dataset.page || "index";
   let content;
   try {
-    const res = await fetch("/content.json", { cache: "no-cache" });
+    const res = await fetch(url("content.json"), { cache: "no-cache" });
     content = await res.json();
   } catch (e) {
     document.getElementById("app").innerHTML =
