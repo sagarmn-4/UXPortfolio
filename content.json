@@ -9,28 +9,69 @@
     "copyrightYear": 2026
   },
   "social": [
-    { "label": "Email", "url": "#" },
-    { "label": "LinkedIn", "url": "#" },
-    { "label": "GitHub", "url": "#" },
-    { "label": "X", "url": "#" }
+    {
+      "label": "Email",
+      "url": "#"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "#"
+    },
+    {
+      "label": "GitHub",
+      "url": "#"
+    },
+    {
+      "label": "X",
+      "url": "#"
+    }
   ],
   "tabs": [
-    { "key": "studies", "label": "Studies", "href": "index.html" },
-    { "key": "visuals", "label": "Visuals", "href": "visuals.html" },
-    { "key": "explainers", "label": "Explainers", "href": "#" }
+    {
+      "key": "studies",
+      "label": "Studies",
+      "href": "index.html"
+    },
+    {
+      "key": "visuals",
+      "label": "Visuals",
+      "href": "visuals.html"
+    },
+    {
+      "key": "explainers",
+      "label": "Explainers",
+      "href": "#"
+    }
   ],
-  "visuals": { "count": 18 },
+  "visuals": {
+    "count": 18
+  },
   "about": {
     "bio": [
       "I'm a product designer with 5+ years of experience across AI, FinTech, SaaS, and consumer technology. I've collaborated with teams at <a href=\"#\">Acme Studio</a>, <a href=\"#\">Nova Labs</a>, <a href=\"#\">Meridian Finance</a>, <a href=\"#\">Cloudform</a>, <a href=\"#\">Sprout</a>, and <a href=\"#\">Pulsar</a> to ship interfaces people actually want to use.",
       "Outside client work, I maintain a few open-source UI components and write about interaction patterns on the web. When I'm not designing, you'll find me cycling, reading about cognitive science, or cooking something that takes too long."
     ],
     "tools": [
-      { "name": "Figma", "meta": "Primary design tool" },
-      { "name": "Claude", "meta": "Research & writing" },
-      { "name": "Framer", "meta": "Prototyping" },
-      { "name": "VS Code", "meta": "Front-end code" },
-      { "name": "Adobe Creative Suite", "meta": "Visual production" }
+      {
+        "name": "Figma",
+        "meta": "Primary design tool"
+      },
+      {
+        "name": "Claude",
+        "meta": "Research & writing"
+      },
+      {
+        "name": "Framer",
+        "meta": "Prototyping"
+      },
+      {
+        "name": "VS Code",
+        "meta": "Front-end code"
+      },
+      {
+        "name": "Adobe Creative Suite",
+        "meta": "Visual production"
+      }
     ],
     "principles": [
       "Systems thinking",
@@ -42,11 +83,31 @@
       "Responsive & adaptive layouts"
     ],
     "experience": [
-      { "role": "Senior Product Designer", "company": "Acme Studio", "dates": "Jan '25 — Present" },
-      { "role": "Product Designer", "company": "Nova Labs", "dates": "Mar '23 — Dec '24" },
-      { "role": "UI/UX Designer", "company": "Meridian Finance", "dates": "Aug '22 — Feb '23" },
-      { "role": "Design Intern", "company": "Cloudform", "dates": "Jan '22 — Jul '22" },
-      { "role": "Freelance Designer", "company": "Independent", "dates": "Jun '20 — Dec '21" }
+      {
+        "role": "Senior Product Designer",
+        "company": "Acme Studio",
+        "dates": "Jan '25 — Present"
+      },
+      {
+        "role": "Product Designer",
+        "company": "Nova Labs",
+        "dates": "Mar '23 — Dec '24"
+      },
+      {
+        "role": "UI/UX Designer",
+        "company": "Meridian Finance",
+        "dates": "Aug '22 — Feb '23"
+      },
+      {
+        "role": "Design Intern",
+        "company": "Cloudform",
+        "dates": "Jan '22 — Jul '22"
+      },
+      {
+        "role": "Freelance Designer",
+        "company": "Independent",
+        "dates": "Jun '20 — Dec '21"
+      }
     ]
   },
   "studies": [
@@ -54,131 +115,365 @@
       "slug": "livestroke",
       "theme": "card-1",
       "year": 2025,
-      "tags": ["Mobile", "0→1"],
+      "tags": [
+        "Mobile",
+        "0→1"
+      ],
       "thumb": "images/preview-1.svg",
       "cardTitle": "LiveStroke — Real-time collaboration for creative teams",
       "cardDesc": "Designing a multiplayer canvas tool that keeps async teams in sync without the noise.",
-      "title": "Making a gradient border feel simple",
+      "title": "Making a gradient accessible",
       "subtitle": "Building an intelligence tool with AI for Design System compatibility",
-      "cta": { "label": "Open LiveStroke Playground", "url": "#" },
+      "cta": {
+        "label": "Open LiveStroke Playground",
+        "url": "#"
+      },
       "meta": [
-        { "label": "Role", "value": "Design + Engineering" },
-        { "label": "Year", "value": "2024" },
-        { "label": "Type", "value": "Open Source · Mobile" },
-        { "label": "Status", "value": "Published on npm" }
+        {
+          "label": "Role",
+          "value": "Design + Engineering"
+        },
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Type",
+          "value": "Open Source · Mobile"
+        },
+        {
+          "label": "Status",
+          "value": "Published on npm"
+        }
       ],
-      "heroImage": { "src": "images/mockup-1.svg", "alt": "Hero preview" },
+      "heroImage": {
+        "src": "images/mockup-1.svg",
+        "alt": "Hero preview"
+      },
       "blocks": [
-        { "t": "h2", "text": "The problem with gradient borders" },
-        { "t": "p", "html": "CSS doesn't support gradient values on <code>border-color</code>. The workaround — layering a <code>background-clip</code> and a padded pseudo-element — is unintuitive, easy to get wrong, and breaks the moment you need a border-radius. I wanted to design an API that felt like <code>border: 2px solid blue</code>, just animated." },
-        { "t": "p", "html": "The goal was a component you could drop in and configure with props, not one that required you to understand the CSS machinery underneath. That meant keeping the public API as small as possible — ideally just <code>colors</code>, <code>speed</code>, and <code>borderWidth</code>." },
-        { "t": "img", "src": "images/mockup-5.svg", "alt": "API exploration" },
-        { "t": "h2", "text": "The playground" },
-        { "t": "p", "html": "Before publishing, I built an interactive playground to validate the API surface with real users. The playground lets you pass a hex array, adjust speed with a slider, and copy the output JSX directly — no install required. Early feedback showed that people expected preset options, so I added a preset selector that populates the hex array for you." },
-        { "t": "p", "html": "The hex input itself caused the first real bug: typing a partial hex value mid-way triggered a re-render that wiped the input. The fix was to debounce validation and keep the raw string in local state, only propagating valid colors to the animation layer." },
-        { "t": "img", "src": "images/mockup-6.svg", "alt": "Playground UI" },
-        { "t": "h2", "text": "The invisible-screen bug" },
-        { "t": "p", "html": "A nasty edge case surfaced in testing: the animated border's pseudo-element was stealing pointer events across the entire screen on some iOS Safari versions, making elements behind it unclickable. The root cause was a <code>z-index</code> stacking context created by the CSS animation, which lifted the pseudo-element above everything even without an explicit z-index on the component itself." },
-        { "t": "p", "html": "The fix: <code>pointer-events: none</code> on the pseudo-element and an explicit <code>isolation: isolate</code> on the wrapper to contain the stacking context. It sounds obvious in hindsight, but it took two hours of Safari DevTools to find." },
-        { "t": "img", "src": "images/mockup-3.svg", "alt": "npm package stats" },
-        { "t": "h2", "text": "Shipping and what came next" },
-        { "t": "p", "html": "The package shipped as <code>@livestroke/react</code> at v1.0.0 and hit 500 weekly downloads within the first month — mostly from design-system teams building onboarding flows. A few contributors added a Vue port and a vanilla JS adapter. The main lesson: a good playground is a better doc than any README." }
+        {
+          "t": "h2",
+          "text": "The problem with gradient borders"
+        },
+        {
+          "t": "p",
+          "html": "CSS doesn't support gradient values on <code>border-color</code>. The workaround — layering a <code>background-clip</code> and a padded pseudo-element — is unintuitive, easy to get wrong, and breaks the moment you need a border-radius. I wanted to design an API that felt like <code>border: 2px solid blue</code>, just animated."
+        },
+        {
+          "t": "p",
+          "html": "The goal was a component you could drop in and configure with props, not one that required you to understand the CSS machinery underneath. That meant keeping the public API as small as possible — ideally just <code>colors</code>, <code>speed</code>, and <code>borderWidth</code>."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-5.svg",
+          "alt": "API exploration"
+        },
+        {
+          "t": "h2",
+          "text": "The playground"
+        },
+        {
+          "t": "p",
+          "html": "Before publishing, I built an interactive playground to validate the API surface with real users. The playground lets you pass a hex array, adjust speed with a slider, and copy the output JSX directly — no install required. Early feedback showed that people expected preset options, so I added a preset selector that populates the hex array for you."
+        },
+        {
+          "t": "p",
+          "html": "The hex input itself caused the first real bug: typing a partial hex value mid-way triggered a re-render that wiped the input. The fix was to debounce validation and keep the raw string in local state, only propagating valid colors to the animation layer."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-6.svg",
+          "alt": "Playground UI"
+        },
+        {
+          "t": "h2",
+          "text": "The invisible-screen bug"
+        },
+        {
+          "t": "p",
+          "html": "A nasty edge case surfaced in testing: the animated border's pseudo-element was stealing pointer events across the entire screen on some iOS Safari versions, making elements behind it unclickable. The root cause was a <code>z-index</code> stacking context created by the CSS animation, which lifted the pseudo-element above everything even without an explicit z-index on the component itself."
+        },
+        {
+          "t": "p",
+          "html": "The fix: <code>pointer-events: none</code> on the pseudo-element and an explicit <code>isolation: isolate</code> on the wrapper to contain the stacking context. It sounds obvious in hindsight, but it took two hours of Safari DevTools to find."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-3.svg",
+          "alt": "npm package stats"
+        },
+        {
+          "t": "h2",
+          "text": "Shipping and what came next"
+        },
+        {
+          "t": "p",
+          "html": "The package shipped as <code>@livestroke/react</code> at v1.0.0 and hit 500 weekly downloads within the first month — mostly from design-system teams building onboarding flows. A few contributors added a Vue port and a vanilla JS adapter. The main lesson: a good playground is a better doc than any README."
+        }
       ]
     },
     {
       "slug": "filterpixel",
       "theme": "card-2",
       "year": 2024,
-      "tags": ["Desktop", "Redesign"],
+      "tags": [
+        "Desktop",
+        "Redesign"
+      ],
       "thumb": "images/preview-2.svg",
       "cardTitle": "FilterPixel — AI-powered image curation at scale",
       "cardDesc": "Rethinking the workflow for photographers who process thousands of images per shoot.",
       "title": "Rethinking the photo culling workflow",
       "subtitle": "How we helped photographers process thousands of images per shoot without burning out — using AI ranking and a redesigned review flow.",
-      "cta": { "label": "View FilterPixel", "url": "#" },
+      "cta": {
+        "label": "View FilterPixel",
+        "url": "#"
+      },
       "meta": [
-        { "label": "Role", "value": "Lead Product Designer" },
-        { "label": "Year", "value": "2024" },
-        { "label": "Type", "value": "Desktop App · Redesign" },
-        { "label": "Team", "value": "3 designers, 6 engineers" }
+        {
+          "label": "Role",
+          "value": "Lead Product Designer"
+        },
+        {
+          "label": "Year",
+          "value": "2024"
+        },
+        {
+          "label": "Type",
+          "value": "Desktop App · Redesign"
+        },
+        {
+          "label": "Team",
+          "value": "3 designers, 6 engineers"
+        }
       ],
-      "heroImage": { "src": "images/mockup-2.svg", "alt": "Product overview" },
+      "heroImage": {
+        "src": "images/mockup-2.svg",
+        "alt": "Product overview"
+      },
       "blocks": [
-        { "t": "h2", "text": "The culling bottleneck" },
-        { "t": "p", "html": "Professional photographers routinely return from a wedding or editorial shoot with 2,000–4,000 raw files. Before editing begins, they must cull — selecting the 300–400 keepers from that pile. With existing tools, this means advancing through images one by one, using keyboard shortcuts to flag or reject. For many photographers, culling takes longer than editing." },
-        { "t": "p", "html": "FilterPixel's hypothesis was simple: AI can pre-rank images by technical quality (sharpness, exposure, blink detection, duplicate detection), so photographers spend their attention on the nuanced creative calls rather than the obvious rejects." },
-        { "t": "img", "src": "images/mockup-3.svg", "alt": "Old workflow audit" },
-        { "t": "h2", "text": "Designing the ranking interface" },
-        { "t": "p", "html": "Our first prototype showed AI scores as a numeric overlay on each thumbnail. User testing revealed a problem immediately: photographers didn't trust scores — they wanted to understand why an image was ranked low. We pivoted from scores to reason badges: small chips reading \"Soft focus\", \"Eyes closed\", or \"Best of burst\" that explained the ranking signal." },
-        { "t": "p", "html": "A second major change was the introduction of group culling — viewing a burst of 12 near-identical images at once and selecting the single best, rather than advancing through them individually. This alone reduced culling time by 38% in our beta cohort." },
-        { "t": "img", "src": "images/mockup-6.svg", "alt": "Burst group view" },
-        { "t": "h2", "text": "Keyboard-first interaction model" },
-        { "t": "p", "html": "Professional photographers rarely touch a mouse during culling — it breaks their rhythm. We mapped every action to a single key and published the keymap on first launch. A persistent command palette (triggered by <kbd>/</kbd>) surfaced the full shortcut list in context, so power users could discover advanced commands without reading docs." },
-        { "t": "p", "html": "The result: users completed culling sessions 2.4× faster than the previous version. Churn dropped 22% in the three months following launch. The most praised change, by far, was the reason badges — photographers said it was the first time culling software felt like a collaborator rather than a dumb slideshow." }
+        {
+          "t": "h2",
+          "text": "The culling bottleneck"
+        },
+        {
+          "t": "p",
+          "html": "Professional photographers routinely return from a wedding or editorial shoot with 2,000–4,000 raw files. Before editing begins, they must cull — selecting the 300–400 keepers from that pile. With existing tools, this means advancing through images one by one, using keyboard shortcuts to flag or reject. For many photographers, culling takes longer than editing."
+        },
+        {
+          "t": "p",
+          "html": "FilterPixel's hypothesis was simple: AI can pre-rank images by technical quality (sharpness, exposure, blink detection, duplicate detection), so photographers spend their attention on the nuanced creative calls rather than the obvious rejects."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-3.svg",
+          "alt": "Old workflow audit"
+        },
+        {
+          "t": "h2",
+          "text": "Designing the ranking interface"
+        },
+        {
+          "t": "p",
+          "html": "Our first prototype showed AI scores as a numeric overlay on each thumbnail. User testing revealed a problem immediately: photographers didn't trust scores — they wanted to understand why an image was ranked low. We pivoted from scores to reason badges: small chips reading \"Soft focus\", \"Eyes closed\", or \"Best of burst\" that explained the ranking signal."
+        },
+        {
+          "t": "p",
+          "html": "A second major change was the introduction of group culling — viewing a burst of 12 near-identical images at once and selecting the single best, rather than advancing through them individually. This alone reduced culling time by 38% in our beta cohort."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-6.svg",
+          "alt": "Burst group view"
+        },
+        {
+          "t": "h2",
+          "text": "Keyboard-first interaction model"
+        },
+        {
+          "t": "p",
+          "html": "Professional photographers rarely touch a mouse during culling — it breaks their rhythm. We mapped every action to a single key and published the keymap on first launch. A persistent command palette (triggered by <kbd>/</kbd>) surfaced the full shortcut list in context, so power users could discover advanced commands without reading docs."
+        },
+        {
+          "t": "p",
+          "html": "The result: users completed culling sessions 2.4× faster than the previous version. Churn dropped 22% in the three months following launch. The most praised change, by far, was the reason badges — photographers said it was the first time culling software felt like a collaborator rather than a dumb slideshow."
+        }
       ]
     },
     {
       "slug": "paperclip",
       "theme": "card-3",
       "year": 2023,
-      "tags": ["Web App", "Systems"],
+      "tags": [
+        "Web App",
+        "Systems"
+      ],
       "thumb": "images/preview-3.svg",
       "cardTitle": "Paperclip — Document intelligence for legal teams",
       "cardDesc": "Building a search and review experience on top of dense, unstructured legal documents.",
       "title": "Search for the unsearchable",
       "subtitle": "Building a document intelligence tool that lets legal teams ask questions of dense contracts in plain language — and actually trust the answers.",
-      "cta": { "label": "View Paperclip", "url": "#" },
+      "cta": {
+        "label": "View Paperclip",
+        "url": "#"
+      },
       "meta": [
-        { "label": "Role", "value": "Product Designer" },
-        { "label": "Year", "value": "2023" },
-        { "label": "Type", "value": "Web App · Systems" },
-        { "label": "Team", "value": "2 designers, 5 engineers" }
+        {
+          "label": "Role",
+          "value": "Product Designer"
+        },
+        {
+          "label": "Year",
+          "value": "2023"
+        },
+        {
+          "label": "Type",
+          "value": "Web App · Systems"
+        },
+        {
+          "label": "Team",
+          "value": "2 designers, 5 engineers"
+        }
       ],
-      "heroImage": { "src": "images/mockup-3.svg", "alt": "Product overview" },
+      "heroImage": {
+        "src": "images/mockup-3.svg",
+        "alt": "Product overview"
+      },
       "blocks": [
-        { "t": "h2", "text": "Why legal search is broken" },
-        { "t": "p", "html": "Legal contracts are structured around defined terms, cross-references, and deeply nested conditions. Full-text search returns noise — searching \"termination\" in a 200-page contract returns 60 hits spread across unrelated clauses. Associates end up reading documents end-to-end for every review, which is slow and error-prone." },
-        { "t": "p", "html": "Paperclip's bet was that semantic search plus structured extraction could answer the actual questions lawyers ask: \"What's the notice period for termination?\", \"Does this agreement survive expiry?\", \"What are the indemnification caps?\"" },
-        { "t": "img", "src": "images/mockup-1.svg", "alt": "Query interface" },
-        { "t": "h2", "text": "Designing for trust, not just speed" },
-        { "t": "p", "html": "Our biggest design challenge wasn't the query interface — it was making lawyers trust the answers. Early testing showed that if an answer was wrong once, users abandoned the tool entirely and went back to manual review. The stakes are too high for a probabilistic black box." },
-        { "t": "p", "html": "Our solution: every answer is anchored to a source citation. The UI highlights the exact clause in the document alongside the answer, so lawyers can verify at a glance. We also added a confidence indicator — not a numeric score, but a simple \"verify this\" flag for answers the model rated as low-confidence. Users trusted flagged answers more than unflagged ones because the system was being honest about its uncertainty." },
-        { "t": "img", "src": "images/mockup-5.svg", "alt": "Citation highlight system" },
-        { "t": "h2", "text": "The review workflow" },
-        { "t": "p", "html": "Beyond single-document Q&A, teams needed to review large batches of contracts against a standard checklist — M&A due diligence, vendor assessments, lease reviews. We built a playbook feature where a team defines a set of questions once, and Paperclip runs them across a folder of documents, returning a structured report." },
-        { "t": "p", "html": "Paperclip reduced first-pass review time by 60% in pilot teams. The largest firm using it processed 1,200 contracts in a single weekend for a time-sensitive deal — something that would have taken a team of eight a full week." }
+        {
+          "t": "h2",
+          "text": "Why legal search is broken"
+        },
+        {
+          "t": "p",
+          "html": "Legal contracts are structured around defined terms, cross-references, and deeply nested conditions. Full-text search returns noise — searching \"termination\" in a 200-page contract returns 60 hits spread across unrelated clauses. Associates end up reading documents end-to-end for every review, which is slow and error-prone."
+        },
+        {
+          "t": "p",
+          "html": "Paperclip's bet was that semantic search plus structured extraction could answer the actual questions lawyers ask: \"What's the notice period for termination?\", \"Does this agreement survive expiry?\", \"What are the indemnification caps?\""
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-1.svg",
+          "alt": "Query interface"
+        },
+        {
+          "t": "h2",
+          "text": "Designing for trust, not just speed"
+        },
+        {
+          "t": "p",
+          "html": "Our biggest design challenge wasn't the query interface — it was making lawyers trust the answers. Early testing showed that if an answer was wrong once, users abandoned the tool entirely and went back to manual review. The stakes are too high for a probabilistic black box."
+        },
+        {
+          "t": "p",
+          "html": "Our solution: every answer is anchored to a source citation. The UI highlights the exact clause in the document alongside the answer, so lawyers can verify at a glance. We also added a confidence indicator — not a numeric score, but a simple \"verify this\" flag for answers the model rated as low-confidence. Users trusted flagged answers more than unflagged ones because the system was being honest about its uncertainty."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-5.svg",
+          "alt": "Citation highlight system"
+        },
+        {
+          "t": "h2",
+          "text": "The review workflow"
+        },
+        {
+          "t": "p",
+          "html": "Beyond single-document Q&A, teams needed to review large batches of contracts against a standard checklist — M&A due diligence, vendor assessments, lease reviews. We built a playbook feature where a team defines a set of questions once, and Paperclip runs them across a folder of documents, returning a structured report."
+        },
+        {
+          "t": "p",
+          "html": "Paperclip reduced first-pass review time by 60% in pilot teams. The largest firm using it processed 1,200 contracts in a single weekend for a time-sensitive deal — something that would have taken a team of eight a full week."
+        }
       ]
     },
     {
       "slug": "reevv",
       "theme": "card-4",
       "year": 2023,
-      "tags": ["Mobile", "Consumer"],
+      "tags": [
+        "Mobile",
+        "Consumer"
+      ],
       "thumb": "images/preview-4.svg",
       "cardTitle": "Reevv — Short-form video discovery reimagined",
       "cardDesc": "Rethinking content ranking and surfacing to reduce doom-scrolling for mindful users.",
       "title": "Designing for mindful consumption",
       "subtitle": "Reimagining short-form video discovery to surface content that earns your time — without the dark patterns that keep you scrolling past it.",
-      "cta": { "label": "View Reevv", "url": "#" },
+      "cta": {
+        "label": "View Reevv",
+        "url": "#"
+      },
       "meta": [
-        { "label": "Role", "value": "Lead Product Designer" },
-        { "label": "Year", "value": "2023" },
-        { "label": "Type", "value": "Mobile · Consumer" },
-        { "label": "Platform", "value": "iOS + Android" }
+        {
+          "label": "Role",
+          "value": "Lead Product Designer"
+        },
+        {
+          "label": "Year",
+          "value": "2023"
+        },
+        {
+          "label": "Type",
+          "value": "Mobile · Consumer"
+        },
+        {
+          "label": "Platform",
+          "value": "iOS + Android"
+        }
       ],
-      "heroImage": { "src": "images/mockup-4.svg", "alt": "App overview" },
+      "heroImage": {
+        "src": "images/mockup-4.svg",
+        "alt": "App overview"
+      },
       "blocks": [
-        { "t": "h2", "text": "The doom-scroll problem" },
-        { "t": "p", "html": "Short-form video platforms are optimised for one metric: time-in-app. The result is a feed that surfaces whatever keeps you watching, not whatever you'd choose if you stopped to decide. Users in our research consistently described post-session feelings of guilt and regret — they'd intended to watch for five minutes and surfaced an hour later." },
-        { "t": "p", "html": "Reevv's thesis was that users would choose a platform optimised for satisfaction over one optimised for engagement, if given the option. That's a hard product bet — it means deliberately capping session length and surfacing content that might end your visit sooner." },
-        { "t": "img", "src": "images/mockup-2.svg", "alt": "Discovery feed" },
-        { "t": "h2", "text": "Reranking for satisfaction" },
-        { "t": "p", "html": "We built a satisfaction signal that ran parallel to engagement: at the end of each video, a subtle thumbs prompt appeared (not a full rating — just one tap). We weighted this signal more heavily than watch-through rate in the ranking model. Content with high satisfaction scores rose in the feed even when its watch-through rate was lower than competitors." },
-        { "t": "p", "html": "A \"session budget\" feature let users set an intended session length before they started. As they approached it, the feed shifted to wind-down content — shorter videos, topics they'd marked as satisfying rather than stimulating. At the limit, a soft session-end screen appeared rather than an abrupt block." },
-        { "t": "img", "src": "images/mockup-3.svg", "alt": "Session wind-down" },
-        { "t": "h2", "text": "Outcomes" },
-        { "t": "p", "html": "Beta users reported 34% shorter average sessions than their previous platform, but rated their satisfaction with those sessions 2.1× higher. Daily return rate was 11% above category benchmark — people came back more often, for less time, and felt better about it." },
-        { "t": "p", "html": "The hardest design call was the session-end screen: too firm and it felt punitive, too gentle and it was ignored. We went through eleven versions before landing on a design that felt like a warm close rather than a forced exit. The copy made all the difference: \"You've seen what you came for\" outperformed \"Session complete\" by 3:1." }
+        {
+          "t": "h2",
+          "text": "The doom-scroll problem"
+        },
+        {
+          "t": "p",
+          "html": "Short-form video platforms are optimised for one metric: time-in-app. The result is a feed that surfaces whatever keeps you watching, not whatever you'd choose if you stopped to decide. Users in our research consistently described post-session feelings of guilt and regret — they'd intended to watch for five minutes and surfaced an hour later."
+        },
+        {
+          "t": "p",
+          "html": "Reevv's thesis was that users would choose a platform optimised for satisfaction over one optimised for engagement, if given the option. That's a hard product bet — it means deliberately capping session length and surfacing content that might end your visit sooner."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-2.svg",
+          "alt": "Discovery feed"
+        },
+        {
+          "t": "h2",
+          "text": "Reranking for satisfaction"
+        },
+        {
+          "t": "p",
+          "html": "We built a satisfaction signal that ran parallel to engagement: at the end of each video, a subtle thumbs prompt appeared (not a full rating — just one tap). We weighted this signal more heavily than watch-through rate in the ranking model. Content with high satisfaction scores rose in the feed even when its watch-through rate was lower than competitors."
+        },
+        {
+          "t": "p",
+          "html": "A \"session budget\" feature let users set an intended session length before they started. As they approached it, the feed shifted to wind-down content — shorter videos, topics they'd marked as satisfying rather than stimulating. At the limit, a soft session-end screen appeared rather than an abrupt block."
+        },
+        {
+          "t": "img",
+          "src": "images/mockup-3.svg",
+          "alt": "Session wind-down"
+        },
+        {
+          "t": "h2",
+          "text": "Outcomes"
+        },
+        {
+          "t": "p",
+          "html": "Beta users reported 34% shorter average sessions than their previous platform, but rated their satisfaction with those sessions 2.1× higher. Daily return rate was 11% above category benchmark — people came back more often, for less time, and felt better about it."
+        },
+        {
+          "t": "p",
+          "html": "The hardest design call was the session-end screen: too firm and it felt punitive, too gentle and it was ignored. We went through eleven versions before landing on a design that felt like a warm close rather than a forced exit. The copy made all the difference: \"You've seen what you came for\" outperformed \"Session complete\" by 3:1."
+        }
       ]
     }
   ]
