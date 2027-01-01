@@ -54,7 +54,7 @@ function heroHtml(c) {
   return `
   <section class="hero">
     <h1 class="hero-name">${esc(c.owner.name)}</h1>
-    <p class="hero-desc">${esc(c.owner.tagline)} Currently designing at <a href="${url(c.owner.employerUrl)}">${esc(c.owner.employer)}</a>.</p>
+    <p class="hero-desc">${esc(c.owner.tagline)}${c.owner.employer ? ` Currently designing at <a href="${url(c.owner.employerUrl)}">${esc(c.owner.employer)}</a>.` : ""}</p>
   </section>`;
 }
 
@@ -132,7 +132,7 @@ function renderAbout(c) {
       <div class="about-bio about-section">${bio}</div>
       <div class="about-section"><p class="section-label">Tools</p>${tools}</div>
       <div class="about-section"><p class="section-label">Principles</p>${principles}</div>
-      <div class="about-section"><p class="section-label">Experience</p>${exp}</div>
+      ${a.experience.length ? `<div class="about-section"><p class="section-label">Experience</p>${exp}</div>` : ""}
     </div></main>${footerHtml(c)}`;
 }
 
