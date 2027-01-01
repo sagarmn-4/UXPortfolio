@@ -121,8 +121,8 @@
       ],
       "thumb": "images/preview-1.svg",
       "cardTitle": "LiveStroke — Real-time collaboration for creative teams",
-      "cardDesc": "Designing a multiplayer canvas tool that keeps async teams in sync without the noise.",
-      "title": "Making a gradient accessible",
+      "cardDesc": "Designing a multiplayer canvas tool that keeps teams in sync",
+      "title": "Multiplayer canvas for teams",
       "subtitle": "Building an intelligence tool with AI for Design System compatibility",
       "cta": {
         "label": "Open LiveStroke Playground",
