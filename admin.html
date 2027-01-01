@@ -81,6 +81,9 @@
     #cardPreview { padding: 10px 22px 0; max-width: 420px; }
     #cardPreview .card { cursor: default; }
     #cardPreview .card:hover { transform: none; box-shadow: none; }
+    .adm [hidden] { display: none !important; }
+    .adm-preview nav { position: static; }
+    .adm-preview .vis-item { width: 100%; }
 
     /* token dialog */
     dialog { margin: auto; width: min(440px, 92vw); padding: 20px; border: 1px solid var(--border); border-radius: 12px; }
@@ -110,6 +113,13 @@
   <div class="adm">
     <div class="adm-bar">
       <h1>Content Editor</h1>
+      <select id="pageSelect" title="Choose a page">
+        <option value="home">Home</option>
+        <option value="study">Case studies</option>
+        <option value="visuals">Visuals</option>
+        <option value="about">About</option>
+        <option value="site">Header &amp; footer</option>
+      </select>
       <select id="studySelect" title="Choose a case study"></select>
       <button class="btn sm" id="newBtn">+ New</button>
       <button class="btn sm danger" id="delBtn">Delete</button>
@@ -137,13 +147,170 @@
     <div class="adm-main">
       <div class="adm-editor" id="editor"><!-- form injected --></div>
       <div class="adm-preview">
-        <div class="pv-label">Card (home grid)</div>
+        <div class="pv-label" id="cardLabel">Card (home grid)</div>
         <div id="cardPreview"></div>
-        <div class="pv-label">Case study page</div>
+        <div class="pv-label" id="previewLabel">Case study page</div>
         <div id="preview"></div>
       </div>
     </div>
   </div>
+
+  <script src="app.js"></script>
+  <script>
+    /* ── page forms (everything except case studies) ──── */
+    let syncStrings = () => {};   // copies row holders back into plain string arrays
+    const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
+
+    function group(title, hint) {
+      const g = el("div", "adm-group", `<h2>${esc(title)}</h2>` + (hint ? `<p class="hint" style="margin:0 0 12px">${esc(hint)}</p>` : ""));
+      document.getElementById("editor").appendChild(g);
+      return g;
+    }
+
+    function field(parent, label, obj, key, type = "text") {
+      const wrap = el("div", "adm-field", `<label>${esc(label)}</label>`);
+      const input = el(type === "area" ? "textarea" : "input");
+      if (type !== "area") input.type = type;
+      if (type === "text" && /image/i.test(label)) input.setAttribute("list", "imglist");
+      input.value = obj[key] ?? "";
+      input.setAttribute("aria-label", label);
+      input.addEventListener("input", () => {
+        obj[key] = type === "number" ? Math.max(0, Math.floor(Number(input.value) || 0)) : input.value;
+        renderAll();
+      });
+      wrap.appendChild(input);
+      parent.appendChild(wrap);
+    }
+
+    // paragraph box with B / I / Code / Link, for fields that hold HTML
+    function richText(parent, obj, key) {
+      const bar = el("div", "toolbar", `<button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="code">Code</button><button data-cmd="link">Link</button>`);
+      const ed = el("div", "editable", obj[key]);
+      ed.contentEditable = "true";
+      const sync = () => { obj[key] = ed.innerHTML; renderAll(); };
+      ed.addEventListener("input", sync);
+      bar.querySelectorAll("button").forEach(b => b.onclick = (ev) => { ev.preventDefault(); ed.focus(); runCmd(b.dataset.cmd); sync(); });
+      parent.append(bar, ed);
+    }
+
+    // add / reorder / delete rows of an array
+    function list(parent, items, name, blank, drawItem) {
+      const wrap = el("div");
+      const draw = () => {
+        wrap.innerHTML = "";
+        items.forEach((item, i) => {
+          const row = el("div", "block", `<div class="block-head"><span class="tag">${esc(name)} ${i + 1}</span>
+            <button class="btn sm" data-mv="-1" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button class="btn sm" data-mv="1" ${i === items.length - 1 ? "disabled" : ""}>↓</button>
+            <button class="btn sm danger" data-del>×</button></div>`);
+          row.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => {
+            const j = i + Number(b.dataset.mv);
+            [items[i], items[j]] = [items[j], items[i]];
+            draw(); renderAll();
+          });
+          row.querySelector("[data-del]").onclick = () => { items.splice(i, 1); draw(); renderAll(); };
+          drawItem(row, item, i);
+          wrap.appendChild(row);
+        });
+        const add = el("button", "btn sm", `+ Add ${esc(name.toLowerCase())}`);
+        add.onclick = () => { items.push(blank()); draw(); renderAll(); };
+        wrap.appendChild(add);
+      };
+      draw();
+      parent.appendChild(wrap);
+    }
+
+    const PAGES = {
+      home() {
+        const o = content.owner;
+        let g = group("Intro");
+        field(g, "Your name", o, "name");
+        field(g, "Tagline", o, "tagline", "area");
+        field(g, "Current employer", o, "employer");
+        field(g, "Employer link", o, "employerUrl");
+        g = group("Tabs");
+        list(g, content.tabs, "Tab", () => ({ key: "tab-" + Date.now(), label: "New tab", href: "#" }), (row, t) => {
+          field(row, "Label", t, "label");
+          field(row, "Link", t, "href");
+        });
+        group("Cards", "Each card is edited under Case studies.");
+      },
+      about() {
+        const a = content.about;
+        let g = group("Bio");
+        const bio = a.bio.map(html => ({ html }));   // strings need a holder to be editable
+        list(g, bio, "Paragraph", () => ({ html: "New paragraph." }), (row, b) => richText(row, b, "html"));
+        g = group("Tools");
+        list(g, a.tools, "Tool", () => ({ name: "Tool", meta: "What you use it for" }), (row, t) => {
+          field(row, "Name", t, "name");
+          field(row, "Used for", t, "meta");
+        });
+        g = group("Principles");
+        const principles = a.principles.map(text => ({ text }));
+        syncStrings = () => { a.bio = bio.map(b => b.html); a.principles = principles.map(p => p.text); };
+        list(g, principles, "Principle", () => ({ text: "New principle" }), (row, p) => field(row, "Text", p, "text"));
+        g = group("Experience");
+        list(g, a.experience, "Role", () => ({ role: "Role", company: "Company", dates: "Dates" }), (row, e) => {
+          field(row, "Role", e, "role");
+          field(row, "Company", e, "company");
+          field(row, "Dates", e, "dates");
+        });
+      },
+      visuals() {
+        const images = content.visuals.images || [];   // only stored once it has entries
+        syncStrings = () => { if (images.length) content.visuals.images = images; else delete content.visuals.images; };
+        let g = group("Your visuals", "Add images already in the repository. While this list is empty, placeholder tiles are shown.");
+        list(g, images, "Visual", () => ({ src: "images/mockup-1.svg", alt: "Describe this visual" }), (row, v) => {
+          field(row, "Image path", v, "src");
+          field(row, "Description", v, "alt");
+        });
+        g = group("Placeholders");
+        field(g, "Number of placeholder tiles", content.visuals, "count", "number");
+      },
+      site() {
+        const o = content.owner;
+        let g = group("Header");
+        field(g, "Logo text", o, "logo");
+        field(g, "Resume link", o, "resumeUrl");
+        g = group("Footer", "The copyright line also uses your name from the Home page.");
+        field(g, "Copyright year", o, "copyrightYear", "number");
+        list(g, content.social, "Link", () => ({ label: "Label", url: "https://" }), (row, s) => {
+          field(row, "Label", s, "label");
+          field(row, "URL", s, "url");
+        });
+      },
+    };
+
+    function renderPageForm() {
+      document.getElementById("editor").innerHTML = `<datalist id="imglist">${IMAGES.map(s => `<option value="${s}">`).join("")}</datalist>`;
+      syncStrings = () => {};
+      PAGES[page]();
+    }
+
+    function renderPagePreview() {
+      const box = document.getElementById("preview");
+      if (page === "about") box.innerHTML = renderAbout(content);
+      else if (page === "visuals") box.innerHTML = `${navHtml(content)}<main>${heroHtml(content)}${tabsHtml(content, "visuals")}
+        <div class="vis-grid">${visualList(content).map(v => `<img class="vis-item" src="${esc(url(v.src))}" alt="${esc(v.alt)}">`).join("")}</div></main>${footerHtml(content)}`;
+      else box.innerHTML = renderIndex(content);   // home, and header & footer
+      document.title = "Content Editor — Portfolio";
+    }
+
+    function selectPage(name) {
+      page = name;
+      const study = page === "study";
+      document.getElementById("pageSelect").value = page;
+      ["studySelect", "newBtn", "delBtn"].forEach(id => document.getElementById(id).hidden = !study);
+      ["cardLabel", "cardPreview"].forEach(id => document.getElementById(id).hidden = !study);
+      document.getElementById("previewLabel").textContent = study ? "Case study page" : "Page preview";
+      if (study) selectStudy(idx);
+      else { renderPageForm(); renderPagePreview(); }
+    }
+
+    document.getElementById("pageSelect").onchange = e => selectPage(e.target.value);
+    // preview links must not navigate away and lose edits
+    document.querySelector(".adm-preview").addEventListener("click", e => { if (e.target.closest("a")) e.preventDefault(); });
+  </script>
 
   <script>
     const IMAGES = [
@@ -151,13 +318,13 @@
       "images/mockup-1.svg","images/mockup-2.svg","images/mockup-3.svg",
       "images/mockup-4.svg","images/mockup-5.svg","images/mockup-6.svg"
     ];
-    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
     let content = null;   // full content.json object
     let idx = 0;          // selected study index
     let cur = null;       // working study object (reference into content.studies[idx])
     let fileHandle = null;
     let focusedEditable = null;
+    let page = "home";    // which form is showing
 
     const API = "https://api.github.com/repos/sagarmn-4/UXPortfolio/contents/content.json";
     const BRANCH = "main";
@@ -199,7 +366,7 @@
       const sel = document.getElementById("studySelect");
       sel.innerHTML = content.studies.map((s, i) => `<option value="${i}">${esc(s.cardTitle || s.title || s.slug)}</option>`).join("");
       sel.value = "0";
-      selectStudy(0);
+      selectPage("home");
     }
 
     function selectStudy(i) {
@@ -393,7 +560,10 @@
     }
 
     /* ── preview ──────────────────────────────────────── */
-    function renderAll() { renderCardPreview(); renderPreview(); }
+    function renderAll() {
+      if (page !== "study") { syncStrings(); return renderPagePreview(); }
+      renderCardPreview(); renderPreview();
+    }
 
     function renderCardPreview() {
       document.getElementById("cardPreview").innerHTML = `

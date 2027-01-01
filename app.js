@@ -22,7 +22,13 @@ const VIS_PALETTES = [
   ["#eff6ff","#93c5fd"],["#fdf2f8","#f9a8d4"],["#f7fee7","#bef264"],
 ];
 const VIS_HEIGHTS = [220, 300, 180, 260, 320, 200, 280, 240, 190, 350, 210, 270];
-const mockup = (i) => url(`images/mockup-${((i - 1) % 6) + 1}.svg`);
+// Your own visuals if listed in content.json, otherwise placeholder tiles.
+const visualList = (c) => c.visuals.images?.length
+  ? c.visuals.images
+  : Array.from({ length: c.visuals.count }, (_, i) => ({
+      src: `images/mockup-${(i % 6) + 1}.svg`,
+      alt: `Visual ${String(i + 1).padStart(2, "0")}`,
+    }));
 
 function navHtml(c) {
   return `
@@ -85,28 +91,28 @@ function renderVisuals(c) {
   document.getElementById("app").innerHTML = html;
 
   const grid = document.getElementById("visGrid");
-  for (let i = 1; i <= c.visuals.count; i++) {
-    const p = VIS_PALETTES[(i - 1) % VIS_PALETTES.length];
-    const h = VIS_HEIGHTS[(i - 1) % VIS_HEIGHTS.length];
+  visualList(c).forEach((v, i) => {
+    const p = VIS_PALETTES[i % VIS_PALETTES.length];
+    const h = VIS_HEIGHTS[i % VIS_HEIGHTS.length];
     const item = document.createElement("div");
     item.className = "vis-item";
     item.style.cssText = `background:linear-gradient(135deg,${p[0]},${p[1]});height:${h}px;`;
-    item.style.backgroundImage = `url('${mockup(i)}')`;
+    item.style.backgroundImage = `url(${JSON.stringify(url(v.src))})`;
     item.style.backgroundSize = "cover";
     item.style.backgroundPosition = "center";
-    item.setAttribute("title", `Visual ${String(i).padStart(2, "0")}`);
-    item.addEventListener("click", () => openLb(i));
+    item.setAttribute("title", v.alt);
+    item.addEventListener("click", () => openLb(v));
     grid.appendChild(item);
-  }
+  });
 
   const lb = document.getElementById("lightbox");
   const lbContent = document.getElementById("lbContent");
   document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
-  function openLb(i) {
-    lbContent.style.cssText = `width:720px;max-width:90vw;aspect-ratio:16/9;border-radius:12px;background:#fff url('${mockup(i)}') center/contain no-repeat;`;
-    lbContent.setAttribute("aria-label", `Visual ${String(i).padStart(2, "0")}`);
+  function openLb(v) {
+    lbContent.style.cssText = `width:720px;max-width:90vw;aspect-ratio:16/9;border-radius:12px;background:#fff url(${JSON.stringify(url(v.src))}) center/contain no-repeat;`;
+    lbContent.setAttribute("aria-label", v.alt);
     lb.classList.add("open");
   }
   return null; // already injected
@@ -175,4 +181,5 @@ async function main() {
   if (html !== null) document.getElementById("app").innerHTML = html;
 }
 
-main();
+// The admin page loads this file only to reuse the renderers for its preview.
+if (!("admin" in document.body.dataset)) main();
