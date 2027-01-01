@@ -81,6 +81,29 @@
     #cardPreview { padding: 10px 22px 0; max-width: 420px; }
     #cardPreview .card { cursor: default; }
     #cardPreview .card:hover { transform: none; box-shadow: none; }
+
+    /* token dialog */
+    dialog { margin: auto; width: min(440px, 92vw); padding: 20px; border: 1px solid var(--border); border-radius: 12px; }
+    dialog h2 { font-size: 15px; margin-bottom: 8px; }
+    dialog input { width: 100%; font-size: 16px; padding: 8px 10px; margin: 12px 0; border: 1px solid var(--border); border-radius: 7px; }
+    .dlg-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .btn:disabled { opacity: .5; cursor: default; }
+
+    /* phones: one scrolling column, editor above preview */
+    @media (max-width: 800px) {
+      body { height: auto; overflow: auto; }
+      .adm { height: auto; }
+      .adm-bar { position: sticky; top: 0; z-index: 10; gap: 8px; padding: 8px 12px; }
+      .adm-bar h1, .adm-bar .spacer, #saveBtn { display: none; }
+      .adm-status:empty { display: none; }
+      .adm-bar select { max-width: 100%; }
+      .adm-status { text-align: left; width: 100%; }
+      .adm-main { display: block; }
+      .adm-editor { border-right: none; border-bottom: 1px solid var(--border); padding: 16px 14px 32px; }
+      .adm-row { flex-direction: column; gap: 0; }
+      .adm-field input, .adm-field textarea, .kv input, .editable { font-size: 16px !important; }
+      .kv input { min-width: 0; }
+    }
   </style>
 </head>
 <body data-admin>
@@ -92,9 +115,24 @@
       <button class="btn sm danger" id="delBtn">Delete</button>
       <span class="spacer"></span>
       <button class="btn" id="downloadBtn">Download JSON</button>
-      <button class="btn primary" id="saveBtn">Save to content.json</button>
-      <span class="adm-status" id="status"></span>
+      <button class="btn" id="saveBtn">Save to content.json</button>
+      <button class="btn" id="tokenBtn">GitHub token</button>
+      <button class="btn primary" id="publishBtn">Publish</button>
+      <span class="adm-status" id="status" role="status"></span>
     </div>
+
+    <dialog id="tokenDlg">
+      <h2>GitHub token</h2>
+      <p class="hint">Use a fine-grained token limited to the UXPortfolio repository, with <b>Contents: Read and write</b>.
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create one</a>.</p>
+      <p class="hint">It is stored in this browser only. Use it on your own devices.</p>
+      <input type="password" id="tokenInput" autocomplete="off" placeholder="Paste token">
+      <div class="dlg-actions">
+        <button class="btn danger" id="tokenForget">Forget</button>
+        <button class="btn" id="tokenCancel">Cancel</button>
+        <button class="btn primary" id="tokenSave">Save token</button>
+      </div>
+    </dialog>
 
     <div class="adm-main">
       <div class="adm-editor" id="editor"><!-- form injected --></div>
@@ -121,6 +159,11 @@
     let fileHandle = null;
     let focusedEditable = null;
 
+    const API = "https://api.github.com/repos/sagarmn-4/UXPortfolio/contents/content.json";
+    const BRANCH = "main";
+    const TOKEN_KEY = "portfolio-gh-token";
+    let base = { sha: null, json: "" };   // what the editor started from
+
     function status(msg) { document.getElementById("status").textContent = msg; }
 
     function blankStudy() {
@@ -138,8 +181,21 @@
 
     /* ── load ─────────────────────────────────────────── */
     async function load() {
-      const res = await fetch("content.json", { cache: "no-cache" });
-      content = await res.json();
+      let note = "";
+      if (getToken()) {
+        // read from GitHub: the Pages copy can lag behind the last publish
+        try {
+          const remote = await fetchRemote();
+          content = JSON.parse(remote.text);
+          base.sha = remote.sha;
+        } catch (e) { note = e.message; content = null; }
+      }
+      if (!content) {
+        const res = await fetch("content.json", { cache: "no-cache" });
+        content = await res.json();
+      }
+      base.json = JSON.stringify(content);
+      if (note) status(note);
       const sel = document.getElementById("studySelect");
       sel.innerHTML = content.studies.map((s, i) => `<option value="${i}">${esc(s.cardTitle || s.title || s.slug)}</option>`).join("");
       sel.value = "0";
@@ -405,6 +461,87 @@
       URL.revokeObjectURL(a.href);
       status("Downloaded content.json — move it into the site folder");
     }
+
+    /* ── publish to GitHub ────────────────────────────── */
+    const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
+
+    async function github(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${getToken()}` }
+      });
+      if (res.ok) return res.json();
+      if (res.status === 401) throw new Error("GitHub rejected the token. Tap “GitHub token” to replace it.");
+      if (res.status === 403 || res.status === 404) throw new Error("This token can't access the repository. Check its permissions.");
+      if (res.status === 409 || res.status === 422) throw new Error(CONFLICT);
+      throw new Error(`GitHub error ${res.status}`);
+    }
+
+    const CONFLICT = "Not published: the site content changed since you opened this page. Download JSON to keep your edits, then reload.";
+
+    function toBase64(text) {
+      let bin = "";
+      new TextEncoder().encode(text).forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+    function fromBase64(b64) {
+      return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+    }
+
+    async function fetchRemote() {
+      const file = await github(`${API}?ref=${BRANCH}`);
+      return { sha: file.sha, text: fromBase64(file.content) };
+    }
+
+    async function publish() {
+      if (!content) return;
+      if (!getToken()) { openTokenDialog(); return; }
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      try {
+        const json = serialize();
+        const snapshot = JSON.stringify(content);
+        if (snapshot === base.json) { status("Nothing to publish"); return; }
+        status("Checking GitHub…");
+        const remote = await fetchRemote();
+        const changed = base.sha ? remote.sha !== base.sha
+          : JSON.stringify(JSON.parse(remote.text)) !== base.json;
+        if (changed) throw new Error(CONFLICT);
+        if (!confirm("Publish these changes to the live site?")) { status(""); return; }
+        status("Publishing…");
+        const out = await github(API, {
+          method: "PUT",
+          body: JSON.stringify({ message: "Update content", content: toBase64(json), sha: remote.sha, branch: BRANCH })
+        });
+        base = { sha: out.content.sha, json: snapshot };
+        status("Published ✓  The live site updates in a minute or two.");
+      } catch (e) {
+        status(e instanceof TypeError ? "Couldn't reach GitHub. Check your connection." : e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openTokenDialog() {
+      document.getElementById("tokenInput").value = "";
+      document.getElementById("tokenDlg").showModal();
+    }
+    document.getElementById("tokenBtn").onclick = openTokenDialog;
+    document.getElementById("tokenCancel").onclick = () => document.getElementById("tokenDlg").close();
+    document.getElementById("tokenForget").onclick = () => {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById("tokenDlg").close();
+      status("Token removed from this browser");
+    };
+    document.getElementById("tokenSave").onclick = () => {
+      const t = document.getElementById("tokenInput").value.trim();
+      if (!t) return;
+      localStorage.setItem(TOKEN_KEY, t);
+      document.getElementById("tokenDlg").close();
+      status("Token saved. Tap Publish when ready.");
+    };
+    document.getElementById("publishBtn").onclick = publish;
 
     document.getElementById("studySelect").onchange = e => selectStudy(+e.target.value);
     document.getElementById("newBtn").onclick = () => {
