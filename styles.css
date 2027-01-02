@@ -48,6 +48,19 @@ nav {
   display: flex;
   align-items: center;
 }
+/* study pages: the header slides away on scroll down and returns on scroll up */
+body[data-page="study"] nav { transition: transform 0.25s ease; }
+body[data-page="study"] nav.nav-hidden:not(:focus-within) { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { body[data-page="study"] nav { transition: none; } }
+
+/* study pages: darker grey (7:1) and text that follows the reader's font-size setting */
+body[data-page="study"] { --muted: #505050; }
+body[data-page="study"] .article-eyebrow, body[data-page="study"] .meta-label { font-size: 0.8125rem; }
+body[data-page="study"] .nav-links a, body[data-page="study"] footer { font-size: 0.875rem; }
+body[data-page="study"] .nav-logo { font-size: 0.9375rem; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 200; background: #fff; border: 2px solid var(--fg); border-radius: 8px; padding: 10px 16px; font-size: 0.875rem; }
+.skip:focus { top: 12px; }
+
 .nav-inner {
   max-width: var(--max-w);
   width: 100%;

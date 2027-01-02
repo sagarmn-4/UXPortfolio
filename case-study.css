@@ -1,221 +1,227 @@
-/* Full case-study pages, replicating the Figma design (frames 924:1557 and 924:1285).
-   Everything is scoped under .cs so the rest of the site keeps its own look. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+/* Full case-study pages. They follow the homepage (styles.css): DM Sans, the same
+   type scale, near-black and grey text, hairline borders and soft 12px cards.
+   Colour is kept only where it carries meaning: before/after, works/doesn't,
+   the priority matrix and a pale blue "stage" behind screenshots.
+   Everything is scoped under .cs; header, title block and footer come from styles.css. */
 
-main.cs { max-width: none; margin: 0; padding: 0; }
 .cs {
-  --ink: #282d46; --blue: #188aec; --blue-light: #93c5fd; --soft-blue: #edf6fe; --hero: #dceeff;
-  --grey: #6b7280; --line: #e5e7eb; --wash: #f9fafb; --band: #f3f4f6;
-  --red: #f57878; --red-soft: #fef3f3; --red-line: #f5b8b8;
-  --green: #57aa41; --green-soft: #f0faf0; --green-line: #bbe5bb;
-  --side: clamp(20px, 8.47vw, 128px);
-  width: 100%; flex: 1; color: var(--ink); background: #fff;
-  font: 400 16px/1.6 'Inter', system-ui, sans-serif;
+  --accent: #1677d2; --stage: #e8f3fd; --soft: #fbfbfb; --body: #2a2a2a;
+  /* greys are half as strong as the homepage's: these pages use far more of them */
+  --hover-bg: #fbfbfb; --tag-bg: #f6f6f6;
+  /* phone screenshot width that keeps its whole height within one screen */
+  --phone-w: max(200px, min(300px, calc((100vh - 140px) * .425)));
+  --red: #962a25; --red-soft: #fdf4f3; --green: #1f5f23; --green-soft: #f3f9f2;
+  color: var(--fg); font-size: 0.90625rem; line-height: 1.7; padding-bottom: 80px;
 }
 .cs img { display: block; max-width: 100%; height: auto; }
-.cs ul, .cs ol { padding-left: 24px; }
+.cs p, .cs li { color: var(--body); }
+.cs ul, .cs ol { padding-left: 18px; }
+.cs li + li { margin-top: 4px; }
+.cs li::marker { color: #b5b5b5; }
+.cs b { font-weight: 500; }
 
-/* header and closing bar */
-.cs-top { background: var(--ink); color: #fff; padding: 40px clamp(20px, 3.2vw, 48px) 36px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; }
-.cs-top .who { font-size: 34px; font-weight: 600; line-height: 1.2; text-transform: uppercase; }
-.cs-top .job { font-size: 24px; font-weight: 600; line-height: 1.3; }
-.cs-top .links { display: flex; gap: 32px; margin-top: 12px; }
-.cs-top .links a { padding-bottom: 10px; border-bottom: 3px solid transparent; }
-.cs-top .links a.on { border-color: var(--blue); }
-.cs-end { background: var(--ink); color: #fff; padding: 20px var(--side); display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 14px; }
-.cs-end b { font-size: 20px; font-weight: 600; padding-right: 14px; border-right: 2px solid var(--blue); }
-.cs-end a { margin-left: auto; }
+/* ── type: same steps as the homepage ── */
+.cs .eyebrow { font-size: 0.8125rem; font-weight: 500; color: var(--muted); letter-spacing: .01em; }
+.cs .eyebrow::before { content: '['; }
+.cs .eyebrow::after { content: ']'; }
+.cs .h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.2; margin-top: 12px; max-width: 760px; }
+.cs .t2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; margin-bottom: 20px; }
+.cs .t3 { font-size: 1rem; font-weight: 500; letter-spacing: -.015em; line-height: 1.4; margin-bottom: 12px; }
+.cs .note { font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
 
-/* sections */
-.cs section, .cs .band { padding-left: var(--side); padding-right: var(--side); }
-.cs .in { max-width: 1256px; margin: 0 auto; }
-.cs .sec { padding-top: 32px; padding-bottom: 32px; }
-.cs .head { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 24px; }
-.cs .eyebrow { font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
-.cs h1, .cs .h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
-.cs h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; line-height: 1.3; margin-bottom: 24px; }
-.cs h3 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 16px; }
+/* ── layout ── */
+.cs .sec { padding: 16px 0; }
+.cs .intro { padding-top: 0; }
+.cs .head { border-top: 1px solid var(--border); margin-top: 56px; padding: 48px 0 8px; }
+.cs .intro + section .head { margin-top: 40px; }
 .cs .stack > * + * { margin-top: 32px; }
-.cs .note { color: var(--grey); font-style: italic; margin-top: 8px; }
+.cs .gap { margin-top: 40px; }
+.cs .row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.cs .card { border: 1px solid var(--border); border-radius: var(--card-radius); padding: 22px; cursor: auto; }
+/* these cards aren't links: only a faint response, unlike the homepage cards */
+.cs .card:hover { transform: none; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.cs .intro .card { border: 0; background: var(--hover-bg); }
+.cs .intro p + p { margin-top: 14px; }
+.cs .intro hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0 16px; }
 
-.cs .row { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.cs .card { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: #fff; }
+.cs .statement, .cs .takeaway { background: var(--soft); border-radius: var(--card-radius); padding: 24px 28px; }
+.cs .statement p + p { margin-top: 8px; font-size: 1.125rem; letter-spacing: -.015em; line-height: 1.6; color: var(--fg); }
+.cs .takeaway { margin-top: 24px; }
 
-/* hero */
-.cs .hero-band { background: var(--hero); padding-top: 64px; padding-bottom: 72px; }
-.cs .tag { display: inline-block; background: var(--blue); color: #fff; border-radius: 5px; padding: 8px; margin-top: 24px; }
-.cs .overlap { margin-top: -40px; padding-bottom: 48px; }
-.cs .overlap .card { border-radius: 14px; }
-.cs .overlap p + p { margin-top: 26px; }
-.cs .overlap hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 16px; }
-
-.cs .statement { border: 1.6px solid var(--blue); border-radius: 10px; padding: 32px; }
-.cs .statement p + p { margin-top: 12px; }
-
-/* research */
-.cs .study { display: grid; grid-template-columns: minmax(0, 382px) minmax(0, 1fr); gap: 32px; }
-.cs .study h3 { display: flex; align-items: center; gap: 8px; }
-.cs .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) 32px minmax(0, 1fr); gap: 20px; align-items: center; padding: 10px 0; }
-.cs .pair + .pair { border-top: 1px solid var(--line); }
-.cs .pair.th { font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+/* ── research ── */
+.cs .study { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; }
+.cs .study .t3 { display: flex; align-items: center; gap: 8px; }
+.cs .study .t3 img { width: 22px; height: 22px; }
+.cs .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) 20px minmax(0, 1fr); gap: 16px; align-items: center; padding: 11px 0; border-top: 1px solid var(--border); }
+.cs .pair > img { width: 20px; opacity: .6; }
+.cs .pair.th { border-top: 0; padding-top: 0; font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
 .cs .pair.th span:last-child { grid-column: 3; }
-.cs .stat { display: flex; align-items: center; gap: 8px; }
-.cs .stat b { font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
-.cs .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-style: normal; }
+.cs .stat { display: flex; align-items: center; gap: 14px; }
+.cs .stat b { min-width: 64px; font-size: 1.75rem; letter-spacing: -.04em; line-height: 1.1; color: var(--fg); }
+.cs .num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--fg); color: #fff; display: grid; place-items: center; font-size: 0.8125rem; font-style: normal; }
 .cs .find { display: flex; gap: 12px; align-items: center; }
-.cs .chip { background: var(--soft-blue); color: #143d61; border-radius: 8px; padding: 0 8px; justify-self: start; }
+.cs .chip { background: var(--tag-bg); border-radius: 4px; padding: 2px 8px; font-size: 0.8125rem; justify-self: start; }
 
-/* annotated screenshots */
-.cs .annot { display: grid; grid-template-columns: minmax(0, 375px) minmax(0, 1fr); margin-top: 32px; }
-.cs .annot > .shot { position: relative; align-self: start; }
-.cs .pins { position: relative; }
-.cs .pin { position: absolute; left: -22px; display: flex; align-items: center; gap: 8px; transform: translateY(-16px); width: calc(100% + 22px); }
-.cs .pin::before { content: ''; flex: 0 0 min(220px, 40%); border-top: 2px dotted var(--blue); }
-.cs .pin.dot::after { content: ''; position: absolute; left: -4px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
-.cs .phone { border: 6px solid #000; border-radius: 16px; overflow: hidden; width: 100%; }
+/* ── annotated screenshots ── */
+.cs .annot { display: grid; grid-template-columns: auto minmax(0, 1fr); margin-top: 24px; background: var(--stage); border-radius: var(--card-radius); padding: 32px; }
+.cs .annot > .shot { position: relative; align-self: start; width: var(--phone-w); }
+.cs .pins { position: relative; font-size: 0.84375rem; }
+.cs .pin { position: absolute; left: -20px; display: flex; align-items: center; gap: 10px; transform: translateY(-12px); width: calc(100% + 20px); }
+.cs .pin::before { content: ''; flex: 0 0 min(140px, 30%); border-top: 1px dashed var(--accent); }
+.cs .pin.dot::after { content: ''; position: absolute; left: -4px; top: calc(50% - 4px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.cs .phone { border: 5px solid #111; border-radius: 16px; overflow: hidden; width: 100%; }
 
-/* 5 whys */
-.cs .whys { list-style: none; padding: 0 !important; margin-top: 24px; }
-.cs .whys li { position: relative; padding: 0 0 12px 24px; }
-.cs .whys li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
-.cs .whys li:not(:last-child)::after { content: ''; position: absolute; left: 3.5px; top: 22px; bottom: -6px; border-left: 1px solid var(--line); }
-.cs .whys small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9ca3af; }
-.cs .whys span { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: #374151; }
+/* ── 5 whys ── */
+.cs .whys { list-style: none; padding: 0; margin-top: 20px; }
+.cs .whys li { position: relative; margin: 0; padding: 0 0 14px 24px; }
+.cs .whys li::before { content: ''; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #c4c4c4; }
+.cs .whys li:not(:last-child)::after { content: ''; position: absolute; left: 3px; top: 18px; bottom: -4px; border-left: 1px solid var(--border); }
+.cs .whys small { display: block; font-size: 0.8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .cs .whys .end::before { background: var(--red); }
 .cs .whys .end small { color: var(--red); }
-.cs .whys .end span { background: var(--red-soft); border-color: var(--red-line); }
 
-/* priority matrix */
-.cs .matrix { display: grid; grid-template-columns: max-content minmax(0, 485px) minmax(0, 485px); gap: 4px 4px; align-items: stretch; margin-bottom: 24px; }
-.cs .matrix > b { font-size: 24px; font-weight: 600; line-height: 1.3; align-self: center; padding: 0 12px 8px 0; }
-.cs .matrix > ul { padding: 32px 24px 32px 56px; border-radius: 4px; }
-.cs .q1 { background: rgba(143, 216, 24, .3); } .cs .q2 { background: rgba(125, 209, 255, .3); }
-.cs .q3 { background: rgba(255, 244, 206, .6); } .cs .q4 { background: #fccfcf; }
-.cs .takeaway { border: 1px solid var(--blue); border-left-width: 8px; border-radius: 8px; padding: 24px 32px; }
+/* ── priority matrix ── */
+.cs .matrix { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.cs .matrix th { font-size: 0.8125rem; font-weight: 500; color: var(--muted); text-align: left; vertical-align: middle; }
+.cs .matrix thead td { width: 7.5rem; }
+.cs .matrix tbody td { padding: 20px 16px 20px 20px; border-radius: var(--card-radius); vertical-align: top; }
+.cs .q1 { background: #eef7e4; } .cs .q2 { background: #eaf5fd; }
+.cs .q3 { background: #fdf8e8; } .cs .q4 { background: #fceeed; }
 
-/* principles */
-.cs .asks { border-radius: 14px; border-width: 1px; }
-.cs .asks h3 { display: flex; align-items: center; gap: 8px; }
-.cs .asks div { border-bottom: 1px solid var(--band); }
-.cs .asks div + div { margin-top: 16px; }
-.cs .asks b { display: block; font-weight: 600; }
-.cs .asks span { color: var(--grey); }
+/* ── principles ── */
+.cs .asks .t3 { display: flex; align-items: center; gap: 8px; }
+.cs .asks div + div { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.cs .asks b { display: block; }
+.cs .asks span { display: block; color: var(--muted); font-size: 0.84375rem; line-height: 1.6; }
 
-/* design iterations */
-.cs .variant { padding-top: 48px; padding-bottom: 80px; }
-.cs .variant.alt { background: var(--wash); }
-.cs .verdict { display: grid; grid-template-columns: 300px minmax(0, 1fr); margin-bottom: 32px; }
-.cs .verdict > * { padding: 8px 16px; border: 1px solid; }
-.cs .verdict b { font-weight: 600; }
-.cs .verdict .ok { background: var(--green-soft); border-color: var(--green-line); }
-.cs .verdict .no { background: var(--red-soft); border-color: var(--red-line); }
-.cs .verdict .ux { background: var(--soft-blue); border-color: #b8d9f5; }
-.cs .verdict ul { padding-left: 40px; }
-.cs .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 375px)); gap: 48px clamp(24px, 3.2vw, 48px); justify-content: start; }
-.cs .screens.mid { justify-content: center; }
-.cs figure { text-align: center; }
-.cs figcaption { margin-bottom: 24px; }
-.cs figure img { width: 100%; aspect-ratio: 375 / 668; object-fit: cover; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); }
+/* ── design iterations ── */
+.cs .variant { padding: 32px 0 16px; }
+.cs .variant + .variant { border-top: 1px solid var(--border); margin-top: 24px; }
+.cs .variant > .in > .t3 { font-size: 1.125rem; margin-bottom: 16px; }
+.cs .verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 12px; margin-bottom: 28px; font-size: 0.84375rem; line-height: 1.6; }
+.cs .verdict > b { font-size: 0.8125rem; letter-spacing: .02em; padding: 14px 16px 6px; border-radius: var(--card-radius) var(--card-radius) 0 0; }
+.cs .verdict > div { padding: 0 16px 14px; border-radius: 0 0 var(--card-radius) var(--card-radius); }
+.cs .verdict .ok { background: var(--green-soft); } .cs .verdict b.ok { color: var(--green); }
+.cs .verdict .no { background: var(--red-soft); } .cs .verdict b.no { color: var(--red); }
+.cs .verdict .ux { background: var(--soft); } .cs .verdict b.ux { color: var(--muted); }
+.cs .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 28px 24px; background: var(--stage); border-radius: var(--card-radius); padding: 28px; }
+.cs .screens.mid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px)); justify-content: center; }
+.cs figure { text-align: center; max-width: 300px; width: 100%; justify-self: center; }
+.cs figcaption { font-size: 0.8125rem; color: var(--muted); margin-bottom: 12px; }
+.cs figure img { width: 100%; aspect-ratio: 375 / 668; object-fit: cover; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.10); }
 
-/* user testing */
-.cs .testing.alt { background: var(--wash); }
-.cs .testing { padding-top: 48px; padding-bottom: 48px; }
-.cs .platform { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 40px 48px; }
-.cs .platform h3 { display: flex; align-items: flex-end; gap: 8px; }
-.cs .platform ul { margin-top: 16px; }
-.cs .results { border: 2px solid var(--blue-light); border-radius: 12px; padding: clamp(16px, 2.2vw, 32px); background: #fff; }
-.cs .results h2 { margin-bottom: 0; }
-.cs .option { display: grid; grid-template-columns: minmax(0, 375px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
-.cs .option > img { width: 100%; aspect-ratio: 375 / 667; object-fit: cover; border-radius: 16px; box-shadow: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.3); }
-.cs .feedback { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.cs .feedback > div { border-radius: 8px; padding: 24px; background: #fff; box-shadow: 0 1px 3px 1px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.3); }
-.cs .feedback > .wide { grid-column: 1 / -1; }
-.cs .feedback h3 { display: flex; align-items: center; gap: 8px; }
-.cs .winner { border: 1px solid var(--green); border-radius: 12px; padding: 24px 32px; text-align: center; }
-.cs .winner h2 { margin-bottom: 8px; }
-.cs .winner.tint { background: #f3fdf6; }
-.cs .pill { display: inline-block; border: 1px solid var(--green); background: #f3fdf6; border-radius: 4px; padding: 8px; font-size: clamp(22px, 3vw, 34px); font-weight: 600; line-height: 1.3; }
-.cs .chart { width: 100%; max-width: 820px; }
+/* ── user testing ── */
+.cs .testing { padding: 24px 0; }
+.cs .testing .stack > .t3 { font-size: 1.125rem; margin: 0; }
+.cs .platform { background: var(--soft); border-radius: var(--card-radius); padding: 22px 24px; }
+.cs .platform .t3 { display: flex; align-items: center; gap: 8px; }
+.cs .platform .t3 img { width: 88px; }
+.cs .platform ul { margin-top: 10px; }
+.cs .results .t2 { margin: 0; }
+.cs .option { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+.cs .option > img { width: 100%; aspect-ratio: 375 / 667; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.cs .feedback { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.84375rem; }
+.cs .feedback > div { border: 1px solid var(--border); border-radius: var(--card-radius); padding: 18px; }
+.cs .feedback > .wide { grid-column: 1 / -1; background: var(--soft); border: 0; }
+.cs .feedback .t3 { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; }
+.cs .feedback .t3 img { width: 22px; height: 22px; }
+.cs .winner, .cs .impact { background: var(--green-soft); border-radius: var(--card-radius); padding: 22px 28px; text-align: center; }
+.cs .winner .t2 { margin-bottom: 6px; }
+.cs .pill { display: inline-block; background: var(--green-soft); color: var(--green); border-radius: 6px; padding: 4px 12px; font-weight: 500; }
+.cs .chart { width: 100%; max-width: 640px; border: 1px solid var(--border); border-radius: var(--card-radius); }
 
-/* outcome */
-.cs .beforeafter { display: flex; align-items: flex-start; gap: 32px; padding-top: 32px; padding-bottom: 32px; }
-.cs .beforeafter .label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); margin-bottom: 32px; }
-.cs .beforeafter > div:first-child { flex: 1 1 0; max-width: 360px; min-width: 0; }
-.cs .beforeafter > div:last-child { flex: 2.1 1 0; max-width: 760px; min-width: 0; }
-.cs .beforeafter .phone { width: 100%; max-width: 360px; }
-.cs .beforeafter .arrow { align-self: center; font-size: 64px; font-weight: 500; color: var(--blue); }
-.cs .afterset { display: flex; gap: 32px; align-items: flex-start; }
+/* ── outcome ── */
+.cs .beforeafter { display: flex; align-items: flex-start; justify-content: center; gap: 24px; background: var(--stage); border-radius: var(--card-radius); padding: 28px; }
+.cs .beforeafter .label { font-size: 0.8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.cs .beforeafter > div:first-child { flex: 0 1 var(--phone-w); min-width: 0; }
+.cs .beforeafter > div:last-child { flex: 0 1 calc(var(--phone-w) * 2 + 24px); min-width: 0; }
+.cs .beforeafter .arrow { align-self: center; font-size: 1.75rem; color: #0f5c9e; }
+.cs .afterset { display: flex; gap: 24px; align-items: flex-start; }
 .cs .afterset img { flex: 1 1 0; min-width: 0; }
-.cs .compare { display: grid; grid-template-columns: 1fr 1fr; font-size: clamp(15px, 2vw, 24px); font-weight: 600; line-height: 1.3; }
-.cs .compare > * { padding: 16px clamp(12px, 2.2vw, 32px); border: 1px solid var(--blue); }
-.cs .compare > :nth-child(odd) { color: var(--grey); }
-.cs .compare > :nth-child(even) { background: var(--blue); border-color: #fff; color: #fff; }
-.cs .compare > :nth-child(2) { border-radius: 24px 24px 0 0; }
-.cs .compare > :last-child { border-radius: 0 0 24px 24px; }
-.cs .impact-dark { background: var(--ink); color: #fff; padding-top: 48px; padding-bottom: 48px; }
-.cs .impact-dark .row { margin-top: 8px; }
-.cs .metric { border: 1px solid var(--blue); background: rgba(255,255,255,.06); border-radius: 12px; padding: 24px; }
-.cs .metric::before { content: ''; display: block; width: 40px; height: 3px; border-radius: 9px; background: var(--blue); }
-.cs .metric b { display: block; font-size: clamp(30px, 3vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; margin: 16px 0; }
+.cs .compare { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 12px 0; margin: 0 -12px; width: calc(100% + 24px); }
+.cs .compare th, .cs .compare td { padding: 12px 18px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.cs .compare th { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.cs .compare td:first-child { color: var(--muted); }
+.cs .compare td:last-child { background: var(--stage); font-weight: 500; border-color: #fff; }
+.cs .compare th:last-child { background: var(--stage); border-color: #fff; border-radius: var(--card-radius) var(--card-radius) 0 0; }
+.cs .compare tr:last-child td:last-child { border-radius: 0 0 var(--card-radius) var(--card-radius); }
+.cs .impact-dark { background: var(--fg); border-radius: var(--card-radius); padding: 32px; margin: 16px 0; }
+.cs .impact-dark .eyebrow, .cs .impact-dark p { color: #b8b8b8; }
+.cs .impact-dark .t2 { color: #fff; margin: 10px 0 24px; }
+.cs .metric { border-top: 1px solid #333; padding-top: 18px; }
+.cs .metric b { display: block; color: #fff; font-size: 1.875rem; letter-spacing: -.04em; line-height: 1.15; margin-bottom: 8px; }
 
-.cs .lessons { border: 1px solid var(--green); border-left-width: 6px; border-radius: 8px; padding: 12px 24px; }
-.cs .lessons.blue { border-color: var(--blue); }
-.cs .lessons p { padding: 16px 0; }
-.cs .lessons p + p { border-top: 1px dashed var(--line); }
+.cs .lessons p { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.cs .lessons p:first-child { border-top: 1px solid var(--border); }
 
-/* plugin study */
-.cs .about-card { border-radius: 4px; padding: 32px clamp(20px, 3.2vw, 48px); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.cs .about-card b { display: block; margin-bottom: 8px; font-weight: 500; }
-.cs .framed { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+/* ── plugin study ── */
+.cs .about-card { max-width: 680px; font-size: 1rem; line-height: 1.75; margin-bottom: 40px; }
+.cs .about-card b { display: block; font-size: 1.25rem; letter-spacing: -.025em; margin-bottom: 12px; }
+.cs .framed { border: 1px solid var(--border); border-radius: var(--card-radius); overflow: hidden; }
 .cs .framed > img { width: 100%; }
-.cs .title-band { background: var(--band); padding-top: 28px; padding-bottom: 28px; margin: 48px 0 16px; }
-.cs .title-band h2 { margin: 0; font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); }
-.cs .prose h3 { margin: 32px 0 8px; font-weight: 500; }
+.cs .stage { border: 0; background: var(--stage); padding: 32px 32px 0; }
+.cs .stage > img { border-radius: 8px 8px 0 0; }
+.cs .prose > p { max-width: 680px; font-size: 1rem; line-height: 1.75; }
+.cs .prose .t3 { margin: 32px 0 8px; font-size: 1.25rem; letter-spacing: -.025em; }
+.cs .prose .t3:first-child { margin-top: 8px; }
 .cs .prose .framed { margin-top: 24px; }
-.cs .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; margin-bottom: 16px; }
-.cs .files div { border: 1px solid var(--line); text-align: center; padding-bottom: 12px; }
-.cs .files b { display: block; background: #1e1e1e; color: #fff; padding: 16px; font-size: 24px; font-weight: 500; margin-bottom: 12px; }
-.cs .files span { display: block; padding: 0 16px; }
-.cs .dev { padding: 32px; margin-top: 16px; }
-.cs .dev > img { width: 100%; }
-.cs .ba { border: 1px solid var(--grey); border-left-width: 6px; border-radius: 8px; padding: clamp(16px, 2.2vw, 32px); margin-top: 32px; }
-.cs .ba.after { border-color: var(--green); }
-.cs .ba h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 22px; }
-.cs .ba h3 span { font-weight: 400; }
+.cs .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 16px; }
+.cs .files div { background: #fff; border: 1px solid var(--border); border-radius: var(--card-radius); padding: 14px 16px; }
+.cs .files b { display: block; font-size: 0.875rem; margin-bottom: 4px; }
+.cs .files span { display: block; font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+.cs .dev { padding: 24px; margin-top: 16px; background: var(--soft); border: 0; }
+.cs .dev > img { width: 100%; border-radius: 8px; }
+.cs .ba { background: var(--soft); border-radius: var(--card-radius); padding: clamp(14px, 2.4vw, 28px); margin-top: 24px; }
+.cs .ba.after { background: var(--green-soft); }
+.cs .ba .t3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1.125rem; margin-bottom: 20px; }
+.cs .ba .t3 span { font-weight: 400; color: var(--muted); }
+.cs .ba .card { background: #fff; }
 .cs .ba .row { align-items: start; }
-.cs .ba .card img { margin-bottom: 16px; width: 100%; max-width: 620px; }
-.cs .ba .card + .card.full { margin-top: 32px; }
-.cs .card.full { margin-top: 32px; }
-.cs .warn { color: #f4660c; margin-top: 16px; }
-.cs .impact { border: 1px solid var(--green); background: var(--green-soft); text-align: center; font-size: clamp(16px, 2vw, 22px); padding: 10px 16px; margin-top: 32px; }
+.cs .ba img { margin-bottom: 14px; border-radius: 8px; max-width: min(100%, 620px); }
+.cs .ba .card img { width: 100%; max-height: calc(100vh - 140px); object-fit: contain; }
+.cs .card.full { margin-top: 16px; }
+.cs .warn { color: #8a3e00; margin-top: 12px; }
+.cs .impact { background: #fff; margin-top: 16px; font-size: 1rem; }
+
+/* line length: about 80 characters at most */
+.cs p, .cs li { max-width: 64ch; }
+.cs .winner p, .cs .impact { margin-inline: auto; }
+
+/* click a screenshot to enlarge it */
+.cs img.zoomable { cursor: zoom-in; }
+.zoom { margin: auto; border: 0; padding: 12px; border-radius: 12px; max-width: 94vw; max-height: 94vh; }
+.zoom::backdrop { background: rgba(0,0,0,.75); }
+.zoom img { display: block; max-width: calc(94vw - 24px); max-height: calc(94vh - 80px); margin: 0 auto; }
+.zoom button { display: block; margin: 0 0 8px auto; font: inherit; font-size: 0.875rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
 
 @media (max-width: 900px) {
-  .cs .study, .cs .option { grid-template-columns: minmax(0, 1fr); }
-  .cs .option > img { max-width: 375px; margin: 0 auto; }
-  .cs .verdict { grid-template-columns: minmax(0, 1fr); }
-  .cs .annot { grid-template-columns: minmax(0, 1fr); }
-  .cs .annot > .shot { max-width: 375px; width: 100%; margin: 0 auto; }
+  .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
+  .cs .verdict { grid-template-rows: none; grid-auto-flow: row; }
+  .cs .verdict > div { margin-bottom: 10px; }
+  .cs .option > img { max-width: 300px; margin: 0 auto; }
+  .cs .annot > .shot { margin: 0 auto; }
   /* no room for leader lines: list the notes under the screenshot */
   .cs .pins { margin-top: 16px; }
-  .cs .pin { position: static; transform: none; width: auto; margin-top: 8px; }
+  .cs .pin { position: static; transform: none; width: auto; margin-top: 10px; }
   .cs .pin::before, .cs .pin.dot::after { display: none; }
   .cs .beforeafter { flex-direction: column; align-items: center; }
   .cs .beforeafter > div:first-child, .cs .beforeafter > div:last-child { flex: none; width: 100%; }
+  .cs .beforeafter > div:first-child { max-width: var(--phone-w); }
   .cs .beforeafter .arrow { display: none; }
 }
 @media (max-width: 600px) {
+  .cs .matrix { font-size: 0.8125rem; border-spacing: 4px; margin: 0 -4px; width: calc(100% + 8px); }
+  .cs .matrix thead td { width: 4.5rem; }
+  .cs .matrix tbody td { padding: 10px 6px 10px 8px; }
+  .cs .matrix ul { padding-left: 12px; }
+  .cs .compare { font-size: 0.8125rem; border-spacing: 8px 0; margin: 0 -8px; width: calc(100% + 16px); }
+  .cs .compare th, .cs .compare td { padding: 10px; }
+  .cs .head { margin-top: 40px; padding-top: 32px; }
   .cs .feedback { grid-template-columns: minmax(0, 1fr); }
-  .cs .platform { padding: 24px; }
-  .cs .pair { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 8px; }
-  .cs .pair img { width: 20px; }
-  .cs .pair.th { font-size: 16px; }
-  .cs .stat { flex-direction: column; align-items: flex-start; gap: 0; }
-  .cs .stat b { font-size: 30px; }
-  .cs .chip { border-radius: 6px; }
-  .cs .matrix { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: 14px; }
-  .cs .matrix > b { font-size: 16px; align-self: end; padding: 8px 0; }
-  .cs .matrix > .corner { display: none; }
-  .cs .matrix > .rowname { grid-column: 1 / -1; }
-  .cs .matrix > ul { padding: 12px 8px 12px 28px; }
-  .cs .dev { padding: 12px; }
+  .cs .annot, .cs .screens, .cs .beforeafter, .cs .impact-dark { padding: 18px; }
+  .cs .stage { padding: 12px 12px 0; }
+  .cs .pair { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 8px; }
+  .cs .pair > img { width: 16px; }
+  .cs .stat { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .cs .dev { padding: 10px; }
 }

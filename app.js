@@ -136,12 +136,24 @@ function renderAbout(c) {
     </div></main>${footerHtml(c)}`;
 }
 
+// Breadcrumb, title, subtitle and meta row at the top of a study.
+function studyHeadHtml(s, withCta) {
+  const meta = s.meta.map(m => `<div class="meta-item"><span class="meta-label">${esc(m.label)}</span><span class="meta-val">${esc(m.value)}</span></div>`).join("");
+  return `
+    <div class="article-hero">
+      <p class="article-eyebrow"><a href="${url("index.html")}">Studies</a><span>/</span>${esc(s.title)}</p>
+      <h1 class="article-title">${esc(s.title)}</h1>
+      <p class="article-subtitle">${esc(s.subtitle)}</p>
+      ${withCta ? `<a href="${url(s.cta.url)}" class="article-cta">${esc(s.cta.label)}</a>` : ""}
+    </div>
+    <div class="article-meta">${meta}</div>`;
+}
+
 function renderStudy(c) {
   const slug = new URLSearchParams(location.search).get("slug");
   const s = c.studies.find(x => x.slug === slug) || c.studies[0];
   document.title = `${s.title} — ${PAGE_TITLE}`;
 
-  const meta = s.meta.map(m => `<div class="meta-item"><span class="meta-label">${esc(m.label)}</span><span class="meta-val">${esc(m.value)}</span></div>`).join("");
   const blocks = s.blocks.map(b => {
     if (b.t === "h2") return `<h2>${esc(b.text)}</h2>`;
     if (b.t === "p") return `<p>${b.html}</p>`;
@@ -150,35 +162,64 @@ function renderStudy(c) {
   }).join("");
 
   return `${navHtml(c)}<main>
-    <div class="article-hero">
-      <p class="article-eyebrow"><a href="${url("index.html")}">Studies</a><span>/</span>${esc(s.title)}</p>
-      <h1 class="article-title">${esc(s.title)}</h1>
-      <p class="article-subtitle">${esc(s.subtitle)}</p>
-      <a href="${url(s.cta.url)}" class="article-cta">${esc(s.cta.label)}</a>
-    </div>
-    <div class="article-meta">${meta}</div>
+    ${studyHeadHtml(s, true)}
     <div class="article-img"><img class="article-thumb" src="${url(s.heroImage.src)}" alt="${esc(s.heroImage.alt)}" loading="lazy" /></div>
     <article class="article">${blocks}</article>
   </main>${footerHtml(c)}`;
 }
 
-// A study with "full" set is a hand-built page (the Figma design rebuilt as HTML)
-// instead of title + blocks. Returns false to fall back to the block layout.
+// A study with "full" set has a hand-built body (studies/full/) in place of the
+// blocks. Header, title block and footer stay the same as the rest of the site.
+// Returns false to fall back to the block layout.
 async function renderFullStudy(c) {
   const slug = new URLSearchParams(location.search).get("slug");
   const s = c.studies.find(x => x.slug === slug) || c.studies[0];
   if (!s.full) return false;
-  let html;
+  let body;
   try {
     const res = await fetch(url(s.full), { cache: "no-cache" });
     if (!res.ok) return false;
-    html = await res.text();
+    body = await res.text();
   } catch (e) { return false; }
   document.title = `${s.title} — ${PAGE_TITLE}`;
-  const app = document.getElementById("app");
-  app.innerHTML = `<main class="cs">${html.replaceAll("{{name}}", esc(c.owner.name))}</main>`;
-  app.querySelector("[data-top]")?.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById("app").innerHTML =
+    `<a class="skip" href="#main">Skip to content</a>${navHtml(c)}<main class="cs" id="main" tabindex="-1">${studyHeadHtml(s)}${body}</main>${footerHtml(c)}`;
+  enableZoom();
   return true;
+}
+
+// Hide the header while reading downwards; bring it back on any scroll up.
+function autoHideNav() {
+  let last = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = Math.max(window.scrollY, 0);
+    if (Math.abs(y - last) < 6) return; // ignore jitter
+    document.querySelector("nav")?.classList.toggle("nav-hidden", y > last && y > 64);
+    last = y;
+  }, { passive: true });
+}
+
+// Screenshots open full size in a dialog (Escape or Close returns to the page).
+function enableZoom() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "zoom";
+  dialog.setAttribute("aria-label", "Enlarged image");
+  dialog.innerHTML = `<form method="dialog"><button>Close</button></form><img alt="">`;
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  const big = dialog.querySelector("img");
+  document.querySelectorAll('main.cs img[alt]:not([alt=""])').forEach(img => {
+    if (img.getAttribute("src").endsWith(".svg")) return;
+    const open = () => { big.src = img.src; big.alt = img.alt; dialog.showModal(); };
+    img.classList.add("zoomable");
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `${img.alt} (enlarge)`);
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
 }
 
 const RENDERERS = { index: renderIndex, visuals: renderVisuals, about: renderAbout, study: renderStudy };
@@ -195,6 +236,7 @@ async function main() {
        <p class="hero-desc">content.json failed to load. Serve the site over http (not file://).</p></section></main>`;
     return;
   }
+  if (page === "study") autoHideNav();
   if (page === "study" && await renderFullStudy(content)) return;
   const render = RENDERERS[page] || renderIndex;
   const html = render(content);
