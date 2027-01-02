@@ -217,7 +217,8 @@ html[data-theme="dark"] .cs img[src$="usertesting.svg"] { background: #fff; bord
 
 .cs .impact-dark p.how { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #333; }
 
-.cs a.community { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.cs a.community { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-underline-offset: 3px; }
+.cs a.community:hover, .cs a.community:focus-visible { text-decoration: underline; }
 
 .cs .annot > .annot-title { grid-column: 1 / -1; margin: 0 0 20px; }
 

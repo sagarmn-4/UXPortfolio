@@ -47,12 +47,15 @@ document.addEventListener("click", (e) => {
   button.title = themeLabel();
 });
 
+// say what the visitor will get
+const resumeLabel = (c) => /\.pdf$/i.test(c.owner.resumeUrl) ? "Resume (PDF)" : "Resume";
+
 function navHtml(c) {
   return `
   <nav><div class="nav-inner">
     <a href="${url("index.html")}" class="nav-logo">${esc(c.owner.logo)}</a>
     <ul class="nav-links">
-      <li><a href="${url(c.owner.resumeUrl)}" class="resume-link">Resume</a></li>
+      <li><a href="${url(c.owner.resumeUrl)}" class="resume-link">${resumeLabel(c)}</a></li>
       <li><a href="${url("about.html")}">About</a></li>
       <li><button type="button" class="theme-toggle" aria-label="${themeLabel()}" title="${themeLabel()}">${THEME_ICONS}</button></li>
     </ul>
@@ -60,13 +63,18 @@ function navHtml(c) {
 }
 
 function footerHtml(c, withTop) {
+  const column = (title, items, cls) => items.length
+    ? `<div class="${cls}"><h2 class="footer-title">${title}</h2><ul class="footer-links">${items.join("")}</ul></div>` : "";
+  const work = (c.projects || []).map(p =>
+    `<li><a href="${url(p.url)}"><span class="footer-name">${esc(p.label)}</span> · ${esc(p.platform)} ↗</a></li>`);
+  const connect = c.social.map(s => `<li><a href="${url(s.url)}">${esc(s.label)}</a></li>`)
+    .concat(`<li><a href="${url(c.owner.resumeUrl)}">${resumeLabel(c)} ↗</a></li>`);
   // "#top" needs no target: browsers scroll to the start of the page
-  const top = withTop ? `<li><a href="#top">Go to top ↑</a></li>` : "";
-  const links = top + c.social.map(s => `<li><a href="${url(s.url)}">${esc(s.label)}</a></li>`).join("");
+  const top = withTop ? `<ul class="footer-links"><li><a href="#top">Go to top ↑</a></li></ul>` : "";
   return `
   <footer><div class="footer-inner">
-    <span class="footer-copy">© ${esc(c.owner.copyrightYear)} ${esc(c.owner.name)}. All rights reserved.</span>
-    <ul class="footer-links">${links}</ul>
+    <div class="footer-cols">${column("Published work", work, "footer-work")}${column("Connect", connect, "footer-connect")}</div>
+    <div class="footer-base"><span class="footer-copy">© ${esc(c.owner.copyrightYear)} ${esc(c.owner.name)}</span>${top}</div>
   </div></footer>`;
 }
 

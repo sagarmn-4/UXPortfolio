@@ -5,7 +5,7 @@
     "tagline": "Lead Product Designer based in Pune, simplifying complex systems through thoughtful interaction design.",
     "employer": "Western Union",
     "employerUrl": "https://www.westernunion.com/",
-    "resumeUrl": "https://docs.google.com/document/d/1EZOS742JWX_sUPtYu30yRm-ax3M2_iRvTOSy3b_RjEk/edit?usp=sharing",
+    "resumeUrl": "resume.pdf",
     "copyrightYear": 2027
   },
   "social": [
@@ -312,6 +312,28 @@
           "html": "Even minor utilities can lead to significant productivity improvements, and building tools for colleagues deepened my understanding of their daily challenges."
         }
       ]
+    }
+  ],
+  "projects": [
+    {
+      "label": "Multi-Page Background Color",
+      "platform": "Figma",
+      "url": "https://www.figma.com/community/plugin/1374405073768331619/multi-page-background-color"
+    },
+    {
+      "label": "Row Column Styler",
+      "platform": "Figma",
+      "url": "https://www.figma.com/community/plugin/1416079735406593188/row-column-styler"
+    },
+    {
+      "label": "RTL Multilingual",
+      "platform": "Figma",
+      "url": "https://www.figma.com/community/plugin/1702964392482262792/rtl-multilingual"
+    },
+    {
+      "label": "USB music player",
+      "platform": "GitHub",
+      "url": "https://github.com/sagarmn-4/usb-music"
     }
   ]
 }

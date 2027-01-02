@@ -277,11 +277,17 @@
         let g = group("Header");
         field(g, "Logo text", o, "logo");
         field(g, "Resume link", o, "resumeUrl");
-        g = group("Footer", "The copyright line also uses your name from the Home page.");
+        g = group("Footer", "The Connect column also shows your resume link. The copyright line uses your name from the Home page.");
         field(g, "Copyright year", o, "copyrightYear", "number");
         list(g, content.social, "Link", () => ({ label: "Label", url: "https://" }), (row, s) => {
           field(row, "Label", s, "label");
           field(row, "URL", s, "url");
+        });
+        g = group("Footer: published work", "Links a visitor can open to check what you have published.");
+        list(g, content.projects || (content.projects = []), "Project", () => ({ label: "Project", platform: "GitHub", url: "https://" }), (row, p) => {
+          field(row, "Name", p, "label");
+          field(row, "Where", p, "platform");
+          field(row, "URL", p, "url");
         });
       },
     };
