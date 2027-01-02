@@ -209,6 +209,12 @@ html[data-theme="dark"] .cs .beforeafter .arrow { color: var(--accent); }
 /* the UserTesting logo is dark lettering */
 html[data-theme="dark"] .cs img[src$="usertesting.svg"] { background: #fff; border-radius: 4px; padding: 2px 4px; }
 
+/* summary under the header: problem, work, result */
+.cs .summary { padding-bottom: 40px; }
+.cs .summary dl { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 12px 0 0; }
+.cs .summary dl > div { border-top: 2px solid var(--fg); padding-top: 12px; }
+.cs .summary dd { margin: 6px 0 0; color: var(--body); line-height: 1.6; }
+
 @media (max-width: 900px) {
   .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
   .cs .verdict { grid-template-rows: none; grid-auto-flow: row; }
