@@ -65,7 +65,8 @@
 /* ── annotated screenshots ── */
 .cs .annot { display: grid; grid-template-columns: auto minmax(0, 1fr); margin-top: 24px; background: var(--stage); border-radius: var(--card-radius); padding: 32px; }
 .cs .annot > .shot { position: relative; align-self: start; width: var(--phone-w); }
-.cs .pins { position: relative; font-size: 0.84375rem; }
+.cs .pins { position: relative; list-style: none; padding: 0; font-size: 0.84375rem; }
+.cs .pins li { margin: 0; max-width: none; }
 .cs .pin { position: absolute; left: -20px; display: flex; align-items: center; gap: 10px; transform: translateY(-12px); width: calc(100% + 20px); }
 .cs .pin::before { content: ''; flex: 0 0 min(140px, 30%); border-top: 1px dashed var(--accent); }
 .cs .pin.dot::after { content: ''; position: absolute; left: -4px; top: calc(50% - 4px); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
@@ -192,7 +193,7 @@
 .zoom { margin: auto; border: 0; padding: 12px; border-radius: 12px; max-width: 94vw; max-height: 94vh; }
 .zoom::backdrop { background: rgba(0,0,0,.75); }
 .zoom img { display: block; max-width: calc(94vw - 24px); max-height: calc(94vh - 80px); margin: 0 auto; }
-.zoom button { display: block; margin: 0 0 8px auto; font: inherit; font-size: 0.875rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+.zoom button { display: block; min-width: 44px; min-height: 44px; margin: 0 0 8px auto; font: inherit; font-size: 0.875rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
 
 @media (max-width: 900px) {
   .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
@@ -202,7 +203,7 @@
   .cs .annot > .shot { margin: 0 auto; }
   /* no room for leader lines: list the notes under the screenshot */
   .cs .pins { margin-top: 16px; }
-  .cs .pin { position: static; transform: none; width: auto; margin-top: 10px; }
+  .cs .pins .pin { position: static; transform: none; width: auto; margin-top: 10px; }
   .cs .pin::before, .cs .pin.dot::after { display: none; }
   .cs .beforeafter { flex-direction: column; align-items: center; }
   .cs .beforeafter > div:first-child, .cs .beforeafter > div:last-child { flex: none; width: 100%; }
