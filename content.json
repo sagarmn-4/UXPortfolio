@@ -2,7 +2,7 @@
   "owner": {
     "name": "Sagar Nanivadekar",
     "logo": "SN",
-    "tagline": "User Experience Designer based in Pune, simplifying complex systems through thoughtful interaction design.",
+    "tagline": "Lead Product Designer based in Pune, simplifying complex systems through thoughtful interaction design.",
     "employer": "Western Union",
     "employerUrl": "https://www.westernunion.com/",
     "resumeUrl": "https://docs.google.com/document/d/1EZOS742JWX_sUPtYu30yRm-ax3M2_iRvTOSy3b_RjEk/edit?usp=sharing",
@@ -50,7 +50,7 @@
   },
   "about": {
     "bio": [
-      "I am a Lead UX Designer based in Pune with 7 years of experience in UX design and 10+ years in software development.",
+      "I am a Lead Product Designer based in Pune with 7 years of experience in UX design and 10+ years in software development.",
       "I deliver research-driven, scalable solutions for fintech and enterprise platforms, from end-to-end UX and design systems to usability testing, working closely with product, tech and business teams. Recently I have been building AI-assisted tooling for design efficiency, localisation and research.",
       "Outside work I sketch the city with Urban Sketchers Pune and practise calligraphy."
     ],
@@ -84,7 +84,7 @@
     ],
     "experience": [
       {
-        "role": "Lead Experience Designer",
+        "role": "Lead Product Designer",
         "company": "Western Union",
         "dates": "Jan 2021 – Present"
       },
@@ -148,7 +148,7 @@
       "meta": [
         {
           "label": "Role",
-          "value": "Senior UX Designer"
+          "value": "Lead Product Designer"
         },
         {
           "label": "Company",

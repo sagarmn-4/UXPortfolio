@@ -95,8 +95,6 @@ main { max-width: var(--max-w); width: 100%; margin: 0 auto; padding: 0 32px; fl
 /* ─── FILTER TABS ──────────────────────────────────────────────── */
 .filter-bar { display: flex; align-items: center; gap: 4px; padding: 0 0 40px; flex-wrap: wrap; animation: fadeUp 0.5s 0.08s ease both; }
 .filter-btn { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 14px; color: var(--muted); padding: 6px 12px; border-radius: 6px; transition: color 0.15s, background 0.15s; letter-spacing: -0.01em; }
-.filter-btn::before { content: '['; margin-right: 1px; }
-.filter-btn::after  { content: ']'; margin-left:  1px; }
 .filter-btn:hover { color: var(--fg); background: var(--hover-bg); }
 .filter-btn.active { color: var(--fg); font-weight: 500; }
 
@@ -152,8 +150,6 @@ html[data-theme="dark"] .skip { background: var(--bg); }
 .about-section:nth-child(3) { animation-delay: 0.12s; }
 .about-section:nth-child(4) { animation-delay: 0.18s; }
 .section-label { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; margin-bottom: 20px; }
-.section-label::before { content: '['; }
-.section-label::after  { content: ']'; }
 .about-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
 .about-list li { font-size: 15px; padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .about-list li:first-child { border-top: 1px solid var(--border); }
