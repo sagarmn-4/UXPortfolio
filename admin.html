@@ -255,6 +255,11 @@
           field(row, "Company", e, "company");
           field(row, "Dates", e, "dates");
         });
+        g = group("Education and certifications");
+        list(g, a.education || (a.education = []), "Entry", () => ({ name: "Course", meta: "Where" }), (row, e) => {
+          field(row, "Name", e, "name");
+          field(row, "Where", e, "meta");
+        });
       },
       visuals() {
         const images = content.visuals.images || [];   // only stored once it has entries

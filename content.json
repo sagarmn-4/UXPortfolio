@@ -4,14 +4,18 @@
     "logo": "SN",
     "tagline": "User Experience Designer based in Pune, simplifying complex systems through thoughtful interaction design.",
     "employer": "Western Union",
-    "employerUrl": "#",
-    "resumeUrl": "#",
+    "employerUrl": "https://www.westernunion.com/",
+    "resumeUrl": "https://docs.google.com/document/d/1EZOS742JWX_sUPtYu30yRm-ax3M2_iRvTOSy3b_RjEk/edit?usp=sharing",
     "copyrightYear": 2027
   },
   "social": [
     {
       "label": "Email",
       "url": "mailto:sagarmn@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sagarnanivadekar/"
     }
   ],
   "tabs": [
@@ -46,17 +50,30 @@
   },
   "about": {
     "bio": [
-      "I am a Lead UX Designer based in Pune with 6 years of experience in digital product design and 10 years in software development.",
-      "My strength lies in simplifying complex systems through thoughtful interaction design and structured problem solving. I bring a balance of hands-on design and cross-functional collaboration, helping products feel more human, intuitive, and outcome-driven."
+      "I am a Lead UX Designer based in Pune with 7 years of experience in UX design and 10+ years in software development.",
+      "I deliver research-driven, scalable solutions for fintech and enterprise platforms, from end-to-end UX and design systems to usability testing, working closely with product, tech and business teams. Recently I have been building AI-assisted tooling for design efficiency, localisation and research.",
+      "Outside work I sketch the city with Urban Sketchers Pune and practise calligraphy."
     ],
     "tools": [
       {
         "name": "Figma",
-        "meta": "Design and plugin API"
+        "meta": "Design, plugins and MCP"
+      },
+      {
+        "name": "UserTesting",
+        "meta": "Research and usability testing"
+      },
+      {
+        "name": "Claude Code",
+        "meta": "AI-assisted design tooling"
       },
       {
         "name": "VS Code",
         "meta": "Plugin development"
+      },
+      {
+        "name": "Sketch",
+        "meta": "Design"
       }
     ],
     "principles": [
@@ -65,7 +82,49 @@
       "Law of Proximity",
       "Progressive disclosure"
     ],
-    "experience": []
+    "experience": [
+      {
+        "role": "Lead Experience Designer",
+        "company": "Western Union",
+        "dates": "Jan 2021 – Present"
+      },
+      {
+        "role": "User Experience Designer",
+        "company": "Extentia Technologies",
+        "dates": "Oct 2019 – Jun 2020"
+      },
+      {
+        "role": "Technology Lead",
+        "company": "Nihilent Technologies",
+        "dates": "Sep 2006 – May 2017"
+      }
+    ],
+    "education": [
+      {
+        "name": "Diploma in UX Design",
+        "meta": "ImaginXP, Pune"
+      },
+      {
+        "name": "PG Diploma in Software Engineering",
+        "meta": "C-DAC, Pune"
+      },
+      {
+        "name": "Bachelor of Engineering",
+        "meta": "Shivaji University, Kolhapur"
+      },
+      {
+        "name": "Become an Interaction Designer",
+        "meta": "Interaction Design Foundation"
+      },
+      {
+        "name": "Certified SAFe 6 Practitioner",
+        "meta": "Scaled Agile"
+      },
+      {
+        "name": "Research Explorer and Trailblazer",
+        "meta": "UserTesting"
+      }
+    ]
   },
   "studies": [
     {
@@ -79,9 +138,9 @@
       ],
       "thumb": "images/work/western-union.jpg",
       "cardTitle": "Redesigning Western Union's money flow for speed, trust and conversion",
-      "cardDesc": "Improved clarity, speed and trust through research-driven decisions. +6% conversion.",
+      "cardDesc": "Improved clarity, speed and trust through research-driven decisions. +8% conversion.",
       "title": "Send Money Flow Revamp",
-      "subtitle": "Redesigning Western Union's send flow for 6M+ users, resulting in +6% funnel conversion through research-led iterations and user testing.",
+      "subtitle": "Redesigning Western Union's send flow for 6M+ users, resulting in +8% funnel conversion through research-led iterations and user testing.",
       "cta": {
         "label": "View full case study in Figma",
         "url": "https://www.figma.com/proto/I6LnH80VP7jV83PLjPyqyk/Sagar-UX-Case-Study?node-id=924-1557"
@@ -156,7 +215,7 @@
         },
         {
           "t": "p",
-          "html": "Research-led design that shipped and worked: <b>+6%</b> funnel conversion, reduced drop-off at the payment step, and <b>15%</b> less time spent on the send flow."
+          "html": "Research-led design that shipped and worked: <b>+8%</b> funnel conversion, reduced drop-off at the payment step, and <b>15%</b> less time spent on the send flow."
         }
       ]
     },

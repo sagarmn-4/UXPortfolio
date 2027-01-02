@@ -146,13 +146,15 @@ function renderAbout(c) {
   const tools = list(a.tools.map(t => `<li><span class="list-name">${esc(t.name)}</span><span class="list-meta">${esc(t.meta)}</span></li>`).join(""));
   const principles = list(a.principles.map(p => `<li><span class="list-name">${esc(p)}</span></li>`).join(""));
   const exp = list(a.experience.map(e => `<li><div><div class="exp-role">${esc(e.role)}</div><div class="exp-company">${esc(e.company)}</div></div><span class="list-meta">${esc(e.dates)}</span></li>`).join(""));
+  const edu = list((a.education || []).map(e => `<li><span class="list-name">${esc(e.name)}</span><span class="list-meta">${esc(e.meta)}</span></li>`).join(""));
   return `${navHtml(c)}<main>
     <section class="hero"><h1 class="hero-name">About</h1></section>
     <div class="about-body">
       <div class="about-bio about-section">${bio}</div>
+      ${a.experience.length ? `<div class="about-section"><p class="section-label">Experience</p>${exp}</div>` : ""}
       <div class="about-section"><p class="section-label">Tools</p>${tools}</div>
       <div class="about-section"><p class="section-label">Principles</p>${principles}</div>
-      ${a.experience.length ? `<div class="about-section"><p class="section-label">Experience</p>${exp}</div>` : ""}
+      ${(a.education || []).length ? `<div class="about-section"><p class="section-label">Education and certifications</p>${edu}</div>` : ""}
     </div></main>${footerHtml(c)}`;
 }
 
