@@ -70,6 +70,7 @@
   "studies": [
     {
       "slug": "western-union",
+      "full": "studies/full/western-union.html",
       "theme": "card-1",
       "year": "",
       "tags": [
@@ -161,6 +162,7 @@
     },
     {
       "slug": "figma-plugins",
+      "full": "studies/full/figma-plugins.html",
       "theme": "card-2",
       "year": "",
       "tags": [

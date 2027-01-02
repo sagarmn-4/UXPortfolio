@@ -397,6 +397,7 @@
 
         <div class="adm-group">
           <h2>Case study page</h2>
+          ${cur.full ? `<p class="hint"><b>This study uses a hand-built page</b> (${esc(cur.full)}). Only the Card fields above and the title change the live site; the other fields and the preview below are not used.</p>` : ""}
           <div class="adm-field"><label>Slug (URL: /studies/study.html?slug=…)</label><input type="text" id="f-slug"></div>
           <div class="adm-field"><label>Title</label><input type="text" id="f-title"></div>
           <div class="adm-field"><label>Subtitle</label><textarea id="f-subtitle"></textarea></div>

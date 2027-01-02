@@ -162,6 +162,25 @@ function renderStudy(c) {
   </main>${footerHtml(c)}`;
 }
 
+// A study with "full" set is a hand-built page (the Figma design rebuilt as HTML)
+// instead of title + blocks. Returns false to fall back to the block layout.
+async function renderFullStudy(c) {
+  const slug = new URLSearchParams(location.search).get("slug");
+  const s = c.studies.find(x => x.slug === slug) || c.studies[0];
+  if (!s.full) return false;
+  let html;
+  try {
+    const res = await fetch(url(s.full), { cache: "no-cache" });
+    if (!res.ok) return false;
+    html = await res.text();
+  } catch (e) { return false; }
+  document.title = `${s.title} — ${PAGE_TITLE}`;
+  const app = document.getElementById("app");
+  app.innerHTML = `<main class="cs">${html.replaceAll("{{name}}", esc(c.owner.name))}</main>`;
+  app.querySelector("[data-top]")?.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  return true;
+}
+
 const RENDERERS = { index: renderIndex, visuals: renderVisuals, about: renderAbout, study: renderStudy };
 
 async function main() {
@@ -176,6 +195,7 @@ async function main() {
        <p class="hero-desc">content.json failed to load. Serve the site over http (not file://).</p></section></main>`;
     return;
   }
+  if (page === "study" && await renderFullStudy(content)) return;
   const render = RENDERERS[page] || renderIndex;
   const html = render(content);
   if (html !== null) document.getElementById("app").innerHTML = html;
