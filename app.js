@@ -41,8 +41,10 @@ function navHtml(c) {
   </div></nav>`;
 }
 
-function footerHtml(c) {
-  const links = c.social.map(s => `<li><a href="${url(s.url)}">${esc(s.label)}</a></li>`).join("");
+function footerHtml(c, withTop) {
+  // "#top" needs no target: browsers scroll to the start of the page
+  const top = withTop ? `<li><a href="#top">Go to top ↑</a></li>` : "";
+  const links = top + c.social.map(s => `<li><a href="${url(s.url)}">${esc(s.label)}</a></li>`).join("");
   return `
   <footer><div class="footer-inner">
     <span class="footer-copy">© ${esc(c.owner.copyrightYear)} ${esc(c.owner.name)}. All rights reserved.</span>
@@ -183,7 +185,7 @@ async function renderFullStudy(c) {
   } catch (e) { return false; }
   document.title = `${s.title} — ${PAGE_TITLE}`;
   document.getElementById("app").innerHTML =
-    `<a class="skip" href="#main">Skip to content</a>${navHtml(c)}<main class="cs" id="main" tabindex="-1">${studyHeadHtml(s)}${body}</main>${footerHtml(c)}`;
+    `<a class="skip" href="#main">Skip to content</a>${navHtml(c)}<main class="cs" id="main" tabindex="-1">${studyHeadHtml(s)}${body}</main>${footerHtml(c, true)}`;
   enableZoom();
   return true;
 }
