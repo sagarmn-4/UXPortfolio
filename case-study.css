@@ -219,6 +219,8 @@ html[data-theme="dark"] .cs img[src$="usertesting.svg"] { background: #fff; bord
 
 .cs a.community { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
+.cs .annot > .annot-title { grid-column: 1 / -1; margin: 0 0 20px; }
+
 @media (max-width: 900px) {
   .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
   .cs .verdict { grid-template-rows: none; grid-auto-flow: row; }
