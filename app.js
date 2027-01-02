@@ -30,6 +30,23 @@ const visualList = (c) => c.visuals.images?.length
       alt: `Visual ${String(i + 1).padStart(2, "0")}`,
     }));
 
+const THEME_ICONS = `
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>`;
+const themeLabel = () => `Switch to ${document.documentElement.dataset.theme === "dark" ? "light" : "dark"} theme`;
+
+// The header is re-rendered by the pages, so the click is handled on the document.
+// The choice is remembered and applies to every page.
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".theme-toggle");
+  if (!button) return;
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch (err) { /* private mode: not remembered */ }
+  button.setAttribute("aria-label", themeLabel());
+  button.title = themeLabel();
+});
+
 function navHtml(c) {
   return `
   <nav><div class="nav-inner">
@@ -37,6 +54,7 @@ function navHtml(c) {
     <ul class="nav-links">
       <li><a href="${url(c.owner.resumeUrl)}" class="resume-link">Resume</a></li>
       <li><a href="${url("about.html")}">About</a></li>
+      <li><button type="button" class="theme-toggle" aria-label="${themeLabel()}" title="${themeLabel()}">${THEME_ICONS}</button></li>
     </ul>
   </div></nav>`;
 }

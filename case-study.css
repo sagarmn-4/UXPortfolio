@@ -193,6 +193,22 @@
 .zoom img { display: block; max-width: calc(94vw - 24px); max-height: calc(94vh - 80px); margin: 0 auto; }
 .zoom button { display: block; min-width: 44px; min-height: 44px; margin: 0 0 8px auto; font: inherit; font-size: 0.875rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
 
+/* dark theme: screenshots and charts stay as designed, the surfaces around them change */
+html[data-theme="dark"] .cs {
+  --accent: #6bb5ff; --stage: #16232f; --soft: #191919; --hover-bg: #191919; --tag-bg: #262626; --body: #e4e4e4;
+  --red: #ff9d96; --red-soft: #2a1a19; --green: #8fd694; --green-soft: #16241a;
+}
+html[data-theme="dark"] .cs .q1 { background: #1c2616; } html[data-theme="dark"] .cs .q2 { background: #14222c; }
+html[data-theme="dark"] .cs .q3 { background: #262215; } html[data-theme="dark"] .cs .q4 { background: #2a1a19; }
+html[data-theme="dark"] .cs .num { color: var(--bg); }
+html[data-theme="dark"] .cs .files div, html[data-theme="dark"] .cs .ba .card, html[data-theme="dark"] .cs .impact, html[data-theme="dark"] .zoom button { background: var(--bg); color: var(--fg); }
+html[data-theme="dark"] .cs .compare td:last-child, html[data-theme="dark"] .cs .compare th:last-child { border-color: var(--bg); }
+html[data-theme="dark"] .cs .impact-dark { background: #1f1f1f; }
+html[data-theme="dark"] .cs .warn { color: #ffb37a; }
+html[data-theme="dark"] .cs .beforeafter .arrow { color: var(--accent); }
+/* the UserTesting logo is dark lettering */
+html[data-theme="dark"] .cs img[src$="usertesting.svg"] { background: #fff; border-radius: 4px; padding: 2px 4px; }
+
 @media (max-width: 900px) {
   .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
   .cs .verdict { grid-template-rows: none; grid-auto-flow: row; }

@@ -126,10 +126,20 @@ main { max-width: var(--max-w); width: 100%; margin: 0 auto; padding: 0 32px; fl
 .lightbox-close { position: absolute; top: 24px; right: 28px; color: rgba(255,255,255,0.7); font-size: 28px; cursor: pointer; line-height: 1; transition: color 0.15s; }
 .lightbox-close:hover { color: #fff; }
 
-/* About page: dark theme. Text colours are at least 7:1 on the background. */
-html:has(body[data-page="about"]) { color-scheme: dark; }
-body[data-page="about"] { --bg: #121212; --fg: #f2f2f2; --muted: #a8a8a8; --border: #2e2e2e; --hover-bg: #1c1c1c; }
-body[data-page="about"] nav { background: rgba(18,18,18,0.85); }
+/* ─── THEME ─────────────────────────────────────────────────────── */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -12px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.theme-toggle:hover { color: var(--fg); background: var(--hover-bg); }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-sun, html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+
+/* Dark theme. Secondary text stays at least 7:1 on the dark surfaces. */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { --bg: #121212; --fg: #f2f2f2; --muted: #b0b0b0; --border: #2e2e2e; --hover-bg: #1c1c1c; --tag-bg: #262626; }
+html[data-theme="dark"] nav { background: rgba(18,18,18,0.85); }
+html[data-theme="dark"] .article p { color: #e4e4e4; }
+html[data-theme="dark"] .article-cta:hover { border-color: #555; }
+html[data-theme="dark"] .skip { background: var(--bg); }
 
 /* ─── ABOUT ───────────────────────────────────────────────────── */
 .about-body { max-width: var(--prose-w); padding: 0 0 80px; }
