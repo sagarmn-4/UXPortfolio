@@ -197,6 +197,7 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 8px; margin-top: a
 .footer-links a { display: inline-flex; align-items: center; gap: 0.3em; flex-wrap: wrap; min-height: 32px; font-size: 13px; color: var(--muted); transition: color 0.15s; }
 .footer-links a:hover { color: var(--fg); }
 .footer-name { color: var(--fg); }
+.footer-icon { width: 14px; height: 14px; flex: none; margin-right: 0.15em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 body[data-page="study"] .footer-links a { justify-content: flex-start; min-height: 32px; }
 /* fingers need taller targets than a mouse */
 @media (pointer: coarse), (max-width: 600px) { .footer-links a, body[data-page="study"] .footer-links a { min-height: 44px; } }
