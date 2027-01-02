@@ -46,7 +46,7 @@
   },
   "about": {
     "bio": [
-      "I am a UX Designer based in Pune with 6 years of experience in digital product design and 10 years in software development.",
+      "I am a Lead UX Designer based in Pune with 6 years of experience in digital product design and 10 years in software development.",
       "My strength lies in simplifying complex systems through thoughtful interaction design and structured problem solving. I bring a balance of hands-on design and cross-functional collaboration, helping products feel more human, intuitive, and outcome-driven."
     ],
     "tools": [
@@ -171,7 +171,7 @@
       ],
       "thumb": "images/work/figma-plugins.jpg",
       "cardTitle": "Figma plugins, built for designers' efficiency",
-      "cardDesc": "Two plugins that cut repetitive tasks across large design files. Used by 500+ designers.",
+      "cardDesc": "Two plugins that cut repetitive tasks across large design files. Used by 500+ users.",
       "title": "Automating repetitive tasks in Figma with custom plugins",
       "subtitle": "How I built internal tools to eliminate UI friction, reduce task fatigue, and boost speed for designers.",
       "cta": {
@@ -189,7 +189,7 @@
         },
         {
           "label": "Users",
-          "value": "500+ designers"
+          "value": "500+ users"
         }
       ],
       "heroImage": {

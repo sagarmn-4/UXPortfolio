@@ -215,6 +215,8 @@ html[data-theme="dark"] .cs img[src$="usertesting.svg"] { background: #fff; bord
 .cs .summary dl > div { border-top: 2px solid var(--fg); padding-top: 12px; }
 .cs .summary dd { margin: 6px 0 0; color: var(--body); line-height: 1.6; }
 
+.cs .impact-dark p.how { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #333; }
+
 @media (max-width: 900px) {
   .cs .study, .cs .option, .cs .annot, .cs .verdict { grid-template-columns: minmax(0, 1fr); }
   .cs .verdict { grid-template-rows: none; grid-auto-flow: row; }
